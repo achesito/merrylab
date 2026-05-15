@@ -21,9 +21,12 @@ h2{
 
 .text__span{
     position: relative;
-    bottom: 15px;
+    /* bottom: 15px; */
     display: inline-block;
     padding-bottom: 5px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 5rem;
     color: gray;
     font-size: clamp(4px, 1vw + .18rem, 11px);
 }
@@ -75,10 +78,11 @@ h2{
 }
 
 .form__login{
-    padding-top: 1px;
+    padding: 1rem 0 1.5rem 0;
     text-align: center;
     background-color: #fff !important;
-    position: relative;
+    /* position: relative; */
+    /* display: flex; */
     font-size: clamp(12px, 1vw + .4rem, 21px);
     border-radius: 0px 0px 40px 40px;
     width: 500px;
@@ -92,30 +96,41 @@ h2{
     min-width: 0;
     max-height: 90%;
     border: 0px;
+    margin-top: 1rem;
+    margin-left: 2rem;
+    justify-content: space-between;
 }
 
 .fieldset__sign{
-    height: 30px !important;
-    font-size: clamp(12px, 1vw + .7rem, 20px);
+    text-align: center;
+    align-items: center;
+    /* height: 30px; */
+    /* font-size: clamp(12px, 1vw + .7rem, 20px); */
+}
+.fieldset__sign p{
+    font-style: italic;
+    color: #0000009f;
 }
 
 .fieldset__input{
-    display: inline-block;
+    /* display: inline-block; */
+    margin-top: 2rem;
     font-size: clamp(7px, 1vw + .4rem, 15px);
-    border: 1px solid #000;
-    border-radius: 10px;
+    border: 1px solid #0000005b;
+    border-radius: 15px;
     height: 40px;
     max-height: 70%;
     width: 500px;
     min-width: 0;
     max-width: 90%;
+    padding: 0.5rem;
 }
 
 .input__login{
     text-align: center;
     position: relative;
-    top: 10px;
-    height: 31px;
+    /* top: 10px;
+    height: 31px; */
     max-width: 80%;
     width: 150px;
 }

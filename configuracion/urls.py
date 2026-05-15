@@ -16,9 +16,20 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+<<<<<<< HEAD
 from django.urls import include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('labClinico.urls'))
+=======
+from labClinico.views import home
+from labClinico.views import signUp
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', home, name='home'),
+    path('signup', signUp, name='signup')
+>>>>>>> 66398207821f4b70d4d668cecd40a4ca9fe393d4
 ]

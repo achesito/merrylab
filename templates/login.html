@@ -2,74 +2,82 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'autotaller/normalize.css' %}?v={{ version }}">
-    <link rel="stylesheet" href="{%static 'autotaller/login_style.css' %}?v={{ version }}">
+    <!-- <link rel="stylesheet" href="{% static '/singup_styles.css' %}?v={{ version }}"> -->
+    <link rel="stylesheet" href="/static/css/signup_style.css">
+    <link rel="stylesheet" href="/static/css/login_style.css">
+    <!-- <link rel="stylesheet" href="{%static '/login_style.css' %}?v={{ version }}"> -->
+
     <script src="{%static 'autotaller/js/InsertUsuario.js'%}"></script>
     <title>login</title>
 </head>
+
 <body>
     <section class="main__section">
-            <nav class="nav__form">
-                <div class="form__container">
-                    <div class="workshop__info">
-                        <h2>Merrylab</h2>
-                        <p>Bienvenido a merrylab, un proyecto de software creado 
+        <nav class="nav__form">
+            <div class="form__container">
+                <div class="workshop__info">
+                    <h2>Merrylab</h2>
+                    <!-- <p>Bienvenido a merrylab, un proyecto de software creado 
                            y Desarrollado por estudiantes para la asignatura de hdp115
                            de la universidad de el salvador de la facultad de ingenieria
                            y arquitectura implementando herramientas y tecnologías 
                            para facilitar las tareas de registro de los laboratorios
                            clinicos de un nivel bajo/mediano de infraestructura 
-                        </p>
-                    </div>
-                    <form id="form__login" class="form__login" method="post">
-                        {%csrf_token%}
-                        <meta name="csrf_token" content="{{ csrf_token }}">
-                        <h2>Iniciar sesion</h2>
-                        <span class="text__span">*todos los campos son obligatorios*</span>
-                       <fieldset class="form__fieldset">
-                        <label>
-                            <input type="text" id="input__user" name="userName" class="fieldset__input" placeholder="introduzca su nombre de usuario" required/>
-                        </label>
-                       </fieldset>
-                       <fieldset class="form__fieldset">
-                        <label>
-                            <input type="password" id="input__password" name="password" class="fieldset__input" placeholder="introduzca su contraseña" required/>
-                        </label>
-                       </fieldset>
-                       <fieldset class="form__fieldset fieldset__sign">
-                        <span>no esta registrado? <a href="/signUp/">registrarse</a></span>
-                       </fieldset>
-                       <fieldset class="form__fieldset">
-                        <label>
-                            <input type="submit" id="form__log" class="fieldset__input input__login" value="ingresar"/>
-                        </label>
-                       </fieldset>
-                    </form>
+                        </p> -->
                 </div>
-                <br>
-                <br>
-                <br>
-                <br>
-            </nav>
+                <form id="form__login" class="form__login" method="post">
+                    {%csrf_token%}
+                    <meta name="csrf_token" content="{{ csrf_token }}">
+                    <h2>Iniciar sesion</h2>
+                    <span class="text__span">*todos los campos son obligatorios*</span>
+                    <!-- <fieldset class="form__fieldset">
+                        <input type="text" id="input__user" name="userName" class="fieldset__input"
+                            placeholder="introduzca su nombre de usuario" required />
+                    </fieldset>
+                    <fieldset class="form__fieldset">
+                        <input type="password" id="input__password" name="password" class="fieldset__input"
+                            placeholder="introduzca su contraseña" required />
+                    </fieldset> -->
+                    <fieldset class="form__fieldset">
+                        <input type="text" id="input__user" name="userName" class="fieldset__input"
+                            placeholder="introduzca su nombre de usuario" required />
+                    
+                        <input type="password" id="input__password" name="password" class="fieldset__input"
+                            placeholder="Introduzca su contraseña" required />
+                    </fieldset>
+                    <div class="fieldset__sign">
+                        <p>No esta registrado? <a href="/signup">registrarse</a></p>
+                    </div>
+
+                    <input type="submit" id="form__log" class="input__login fieldset__input" value="ingresar" />
+                </form>
+            </div>
+            <br>
+            <br>
+            <br>
+            <br>
+        </nav>
     </section>
     <script>
-            //document.getElementById('form__login').addEventListener('submit', async (event) =>{
-                //let user = document.getElementById('input__usuario').value;
-                //let contra = document.getElementById('input__contrasenya').value;
-                //event.preventDefault();
-                //metodo de conexion en este caso por GET
-                //const response = await Insert(user);
-                //if (response === 200 || response === 201){
-                    //alert("sadsadas");
-                    //window.location.href = "/consultarRegistro";
-                //}
-                //else{
-                    //window.location.reload();
-                //}
-            //})
+        //document.getElementById('form__login').addEventListener('submit', async (event) =>{
+        //let user = document.getElementById('input__usuario').value;
+        //let contra = document.getElementById('input__contrasenya').value;
+        //event.preventDefault();
+        //metodo de conexion en este caso por GET
+        //const response = await Insert(user);
+        //if (response === 200 || response === 201){
+        //alert("sadsadas");
+        //window.location.href = "/consultarRegistro";
+        //}
+        //else{
+        //window.location.reload();
+        //}
+        //})
     </script>
 </body>
+
 </html>
