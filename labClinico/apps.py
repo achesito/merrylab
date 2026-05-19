@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-# class LabclinicoConfig(AppConfig):
-#     name = 'labClinico'
+class LabclinicoConfig(AppConfig):
+     name = 'labClinico'

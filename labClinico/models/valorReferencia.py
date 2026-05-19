@@ -1,5 +1,5 @@
 from django.db import models
-class valorReferencia(models.Model):
+class ValorReferencia(models.Model):
     idValor = models.AutoField(primary_key=True)
     edadMinima = models.IntegerField(null=False)
     edadMaxima = models.IntegerField(null=False)
