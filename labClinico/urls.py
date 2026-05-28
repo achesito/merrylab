@@ -4,7 +4,6 @@ from .views.web import *
 
 urlpatterns = [
     path('', renderConsultarRegistro),
-    path('index.html/', renderRegistro, name='registroUsuarios')
+    path('index/', renderRegistro, name='registroUsuarios'),
+    path('paciente/', renderAgregarPaciente)
 ]
-
-

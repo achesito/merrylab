@@ -5,3 +5,6 @@ def renderRegistro(request):
 
 def renderConsultarRegistro(request):
     return render(request,'consultarRegistro.html')
+
+def renderAgregarPaciente(request):
+    return render(request, 'agregarPaciente.html')
