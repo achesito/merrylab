@@ -38,7 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     
-    'labClinico.apps.LabclinicoConfig'
+    'labClinico.apps.LabclinicoConfig',
+    
+    'rest_framework'
 ]
 
 MIDDLEWARE = [
