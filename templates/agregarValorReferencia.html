@@ -1,0 +1,164 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{%static '/css/normalize.css' %}?v={{ version }}">
+    <link rel="stylesheet" href="{%static '/css/header.css' %}">
+    <link rel="stylesheet" href="{%static '/css/agregarValorReferencia.css' %}">
+    <script src="{%static '/js/agregarValorReferencia/agregarValor.js'%}"></script>
+    <title>Agregar valor de referencia</title>
+</head>
+<body>
+    <header>
+        <div class="header-display">
+            <div class="options">
+                <nav class="nav-options">
+                        <ul class="ul-options">
+                            <li class="li-options" id="li-options0"><a href="/">Home</a></li>
+                            <li class="li-options" id="li-options2"><a href="#">agregar paciente</a></li>
+                            <li class="li-options" id="li-options3"><a href="#">agregar examen</a></li>
+                            <li class="li-options" id="li-options4"><a href="#">editar establecimiento</a></li>
+                            <script>
+                                function removeMore(){
+                                    if (window.innerWidth > 1120){
+                                        document.getElementById('li-more').style.display = 'none';
+                                    }
+                                    else{
+                                        document.getElementById('li-more').style.display = 'block';
+                                    }
+                                }
+                                function load(){
+                                    const width = 840;
+                                    if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD"){
+                                        const div = document.createElement('div');
+                                        const a = document.createElement('a');
+                                    }
+                                    else{
+                                        if (window.innerWidth > 840 && document.getElementById('li-container').lastChild.textContent === "RESPONSABILIDAD"){
+                                            document.getElementById('li-container').lastChild.remove();
+                                        }
+                                }
+                            }
+                                window.addEventListener("resize", removeMore);
+                                window.addEventListener("resize", load);
+                                document.addEventListener('DOMContentLoaded',load);
+                            </script>
+                            <script>
+                                document.getElementById('li-more').addEventListener('click', (event)=>{
+                                    document.getElementById('click-counter').textContent = (parseInt(document.getElementById('click-counter').textContent) + 1).toString();
+                                    const doc = document.getElementById('li-container');
+                                    const click_count = parseInt(document.getElementById('click-counter').textContent);
+                                    doc.classList.toggle('active');
+                                });
+                            </script>
+                            <script>
+                                const element = document.getElementById('li-more');
+                                const li = window.getComputedStyle(document.getElementById('li-more'));
+                                const observer = new MutationObserver(()=>{
+                                    if(li.display === 'none'){
+                                        document.getElementById('li-container').style.display = 'none';
+                                    }
+                                    else{
+                                        document.getElementById('li-container').style.display = 'flex';
+                                    }
+                                });
+                                observer.observe(element, {attributes : true});
+                            </script>
+                        </ul>
+                </nav>
+                <button class="responsive-button" id="responsive-button"></button>
+                <script>
+                    document.getElementById('responsive-button').addEventListener('click', function(){
+                        const menu = document.getElementById('responsive-menu');
+                        menu.classList.toggle('acti');
+                        document.getElementById('responsive-button').style.left = '100%';
+                    });
+                </script>
+                <div class="responsive-menu" id="responsive-menu">
+                    <button class="button-close-menu" id="button-close-menu"><i class="fa-solid fa-xmark"></i></button>
+                    <script>
+                        document.getElementById('button-close-menu').addEventListener('click', function(){
+                        const menu = document.getElementById('responsive-menu');
+                        menu.classList.toggle('acti');
+                        document.getElementById('responsive-button').style.left = '90%';
+                    });
+                    </script>
+                    <div class="responsive-structure" id="responsive-structure">
+                            <ul class="ul-structure" id="ul-structure">
+                                <li class="li-options-responsive" id="li1"><a href="/"></a>home</li>
+                                <li class="li-options-responsive" id="li2"><a href="#">agregar paciente</a></li>
+                                <li class="li-options-responsive" id="li3"><a href="#">agregar examen</a></li>
+                                <li class="li-options-responsive" id="li4"><a href="#">editar establecimiento</a></li>
+                            </ul>
+                    </div>
+                </div>
+        </div>
+    </header>
+    <h1 class="valorRefTitle">Agregar valor de referencia</h1>
+    <section>
+        <div class="form-ref">
+            <form action="POST" id="valorReferenciaForm">
+                <meta name="csrf_token" content="{{ csrf_token }}">
+                <div class="main-section">
+                    <fieldset class="fieldset-data">
+                        <input class="input-valor element-margin" type="number" id="edadMinima" min="0" max="65" placeholder="ingrese la edad minima bajo el valor de referencia" required/>
+                    </fieldset>
+                    <fieldset class="fieldset-data">
+                        <input class="input-valor element-margin" type="number" id="edadMaxima" min="0" max="65" placeholder="ingrese la edad maxima bajo el valor de referencia" required/>
+                    </fieldset>
+                    <fieldset class="fieldset-data">
+                        <input class="input-valor element-margin" type="number" id="valorMinimo" min="0" max="100000" placeholder="ingrese el valor minimo para el valor de referencia" required/>
+                    </fieldset>
+                    <fieldset class="fieldset-data">
+                        <input class="input-valor element-margin" type="number" id="valorMaximo" min="0" max="100000" placeholder="ingrese el valor maximo para el valor de referencia" required/>
+                    </fieldset>
+                    <fieldset class="fieldset-data">
+                        <select class="select-valor  element-margin" id="sexo">
+                            <option class="input-valor" value="femenino">femenino</option>
+                            <option class="input-valor" value="masculino">masculino</option>
+                        </select>
+                        <span class="mensaje-error" id="mensaje-error-valor">asegurese de que los datos de cada valor sean coherentes</span>
+                    </fieldset>
+                    <fieldset class="fieldset-data">
+                        <button class="button-guardar element-margin" type="button" id="guardarValor">guardar</button>
+                    </fieldset>
+                </div>
+            </form>
+        </div>
+        <script>
+            document.getElementById('guardarValor').addEventListener('click', async(e)=>{
+                let minimaEdad = document.getElementById('edadMinima').value;
+                let maximaEdad = document.getElementById('edadMaxima').value;
+                let valorMinimo = document.getElementById('valorMinimo').value;
+                let valorMaximo = document.getElementById('valorMaximo').value;
+                let genero = document.getElementById('sexo').value;
+                if (parseInt(minimaEdad) > parseInt(maximaEdad) || parseInt(valorMinimo) > parseInt(valorMaximo) || (genero != "masculino" && genero != "femenino")){
+                    alert(parseInt(minimaEdad) > parseInt(maximaEdad));
+                    alert(parseInt(valorMinimo) > parseInt(valorMaximo));
+                    alert(genero);
+                    document.getElementById('mensaje-error-valor').style.display = "block"
+                }
+                else{
+                    let valorReferencia = {
+                        'edadMinima' : minimaEdad,
+                        'edadMaxima' : maximaEdad,
+                        'sexo' : genero,
+                        'valorMinimo' : valorMinimo,
+                        'valorMaximo' : valorMaximo
+                    };
+                    let data = await guardarValor(valorReferencia);
+                    if (data.status === 400){
+                        document.getElementById('mensaje-error-valor').textContent = data.error;
+                        document.getElementById('mensaje-error-valor').style.display = "block";
+                    }
+                    else{
+                        window.location.reload();
+                    }
+                }
+            });
+        </script>
+    </section>
+</body>
+</html>

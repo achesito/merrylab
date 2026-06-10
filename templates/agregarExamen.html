@@ -1,0 +1,141 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{%static '/css/normalize.css' %}?v={{ version }}">
+    <link rel="stylesheet" href="{%static '/css/header.css' %}">
+    <link rel="stylesheet" href="{%static '/css/agregarExamen.css' %}">
+    <title>agregarExamen</title>
+</head>
+<body>
+    <header>
+        <div class="header-display">
+            <div class="options">
+                <nav class="nav-options">
+                        <ul class="ul-options">
+                            <li class="li-options" id="li-options0"><a href="/">Home</a></li>
+                            <li class="li-options" id="li-options2"><a href="#">agregar tipo de examen</a></li>
+                            <li class="li-options" id="li-options3"><a href="#">agregar paciente</a></li>
+                            <li class="li-options" id="li-options4"><a href="#">editar establecimiento</a></li>
+                            <script>
+                                function removeMore(){
+                                    if (window.innerWidth > 1120){
+                                        document.getElementById('li-more').style.display = 'none';
+                                    }
+                                    else{
+                                        document.getElementById('li-more').style.display = 'block';
+                                    }
+                                }
+                                function load(){
+                                    const width = 840;
+                                    if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD"){
+                                        const div = document.createElement('div');
+                                        const a = document.createElement('a');
+                                    }
+                                    else{
+                                        if (window.innerWidth > 840 && document.getElementById('li-container').lastChild.textContent === "RESPONSABILIDAD"){
+                                            document.getElementById('li-container').lastChild.remove();
+                                        }
+                                }
+                            }
+                                window.addEventListener("resize", removeMore);
+                                window.addEventListener("resize", load);
+                                document.addEventListener('DOMContentLoaded',load);
+                            </script>
+                            <script>
+                                document.getElementById('li-more').addEventListener('click', (event)=>{
+                                    document.getElementById('click-counter').textContent = (parseInt(document.getElementById('click-counter').textContent) + 1).toString();
+                                    const doc = document.getElementById('li-container');
+                                    const click_count = parseInt(document.getElementById('click-counter').textContent);
+                                    doc.classList.toggle('active');
+                                });
+                            </script>
+                            <script>
+                                const element = document.getElementById('li-more');
+                                const li = window.getComputedStyle(document.getElementById('li-more'));
+                                const observer = new MutationObserver(()=>{
+                                    if(li.display === 'none'){
+                                        document.getElementById('li-container').style.display = 'none';
+                                    }
+                                    else{
+                                        document.getElementById('li-container').style.display = 'flex';
+                                    }
+                                });
+                                observer.observe(element, {attributes : true});
+                            </script>
+                        </ul>
+                </nav>
+                <button class="responsive-button" id="responsive-button"></button>
+                <script>
+                    document.getElementById('responsive-button').addEventListener('click', function(){
+                        const menu = document.getElementById('responsive-menu');
+                        menu.classList.toggle('acti');
+                        document.getElementById('responsive-button').style.left = '100%';
+                    });
+                </script>
+                <div class="responsive-menu" id="responsive-menu">
+                    <button class="button-close-menu" id="button-close-menu"><i class="fa-solid fa-xmark"></i></button>
+                    <script>
+                        document.getElementById('button-close-menu').addEventListener('click', function(){
+                        const menu = document.getElementById('responsive-menu');
+                        menu.classList.toggle('acti');
+                        document.getElementById('responsive-button').style.left = '90%';
+                    });
+                    </script>
+                    <div class="responsive-structure" id="responsive-structure">
+                            <ul class="ul-structure" id="ul-structure">
+                                <li class="li-options-responsive" id="li1"><a href="/"></a>hom</li>
+                                <li class="li-options-responsive" id="li2"><a href="#">add x</a></li>
+                                <li class="li-options-responsive" id="li3"><a href="#">create report</a></li>
+                                <li class="li-options-responsive" id="li4"><a href="#">agenda</a></li>
+                            </ul>
+                    </div>
+                </div>
+        </div>
+    </header>
+    </div>
+    <h1 class="title1">
+        Registro/edicion de examenes
+    </h1>
+    <section>
+        <div class="registroExamen" id="formExamen">
+            <form action="POST" id="registroExamen" class="registroForm">
+                <fieldset class="data-section main-data">
+                    <input class="input-registro" type="date" id="fechaEjecucion" placeholder="fecha de realizacion" />
+                    <select class="input-registro" id="estado" aria-placeholder="ingresar estado">
+                        <option value="validado">validado</option>
+                        <option value="invalidado">invalidado</option>
+                    </select>
+                    <select id="tipoExamen" class="input-registro"></select>
+                </fieldset>
+                <fieldset class="data-section">
+                    <input type="text" class="input-registro main-input" id="nombreResponsable" placeholder="nombre responsable">
+                </fieldset>
+                <fieldset class="data-section main-data">
+                    <input class="input-registro input-nombres" type="text" id="nombre-paciente" placeholder="nombre paciente"/>
+                    <input class="input-registro input-nombres" type="text" id="apellido-paterno" placeholder="apellido paterno"/>
+                    <input class="input-registro input-nombres" type="text" id="apellido-materno" placeholder="apellido materno" />
+                </fieldset>
+                <fieldset class="data-section">
+                    <span id="span">ingrese los datos adicionales (correo o dui son opcionales pero al menos debe agregar uno)</span>
+                    <div class="paciente-data" id="paciente-data">
+                        <input type="text" class="input-registro" id="fecha-nacimiento" placeholder="fecha nacimiento"/>
+                        <input type="text" class="input-registro" id="correoElectronico" placeholder="correo electronico (opcional)"/>
+                    </div>
+                </fieldset>
+                <fieldset class="data-section">
+                    <input type="text" class="input-registro main-input" id="dui" placeholder="dui paciente (opcional)"/>
+                </fieldset>
+                <fieldset class="data-section" id="tipoExamenDatos">
+
+                </fieldset>
+                <fieldset class="data-section last-section">
+                    <button class="saveButton" id="guardar">continuar</button>
+                </fieldset>
+            </form>
+        </div>
+    </section>  
+</body>
+</html>

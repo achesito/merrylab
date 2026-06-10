@@ -1,0 +1,77 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    font: 'Helvetica';
+    box-sizing: border-box;
+    background-color: #FFF;
+    color: #000;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1{
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.fieldset-data{
+    margin: auto;
+}
+
+.element-margin{
+    margin: auto;
+    display: block;
+}
+
+.fieldset-data{
+    border: 0px;
+    padding: 5px 0px 5px 0px;
+}
+
+.form-ref{
+    width: 600px;
+    height: max-content;
+    margin: auto;
+    border: 0px;
+}
+
+.input-valor{
+    height: 40px;
+    width: 70%;
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+}
+
+.select-valor{
+    height: 55px;
+    width: 73.5%;
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+}
+
+.input-valor::placeholder{
+    font-weight: 700;
+    font-size: x-small;
+}
+
+.button-guardar{
+    margin-top: 10px;
+    height: 40px;
+    width: 150px;
+    background-color: rgb(106, 104, 232);
+    font-weight: 500;
+    padding: 7px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    color: #FFF;
+}
+
+.mensaje-error{
+    text-align: center;
+    color: #be3636;
+    font-size: 13px;
+    display: none;
+    margin-top: 20px;
+}

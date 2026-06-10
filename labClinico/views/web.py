@@ -8,3 +8,12 @@ def renderConsultarRegistro(request):
 
 def renderAgregarPaciente(request):
     return render(request, 'agregarPaciente.html')
+
+def renderTipoExamen(request):
+    return render(request, 'agregarTipoExamen.html')
+
+def renderAgregarValor(request):
+    return render(request, 'agregarValorReferencia.html')
+
+def renderAgregarExamen(request):
+    return render(request, 'agregarExamen.html')

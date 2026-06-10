@@ -1,9 +1,26 @@
 from django.urls import include
 from django.urls import path
 from .views.web import *
+from rest_framework.routers import DefaultRouter
+from labClinico.views.api.valorReferenciaViewset import valorReferenciaViewset
+from labClinico.views.api.unidadViewset import unidadMedidaViewset
+from labClinico.views.api.tipoExamenViewset import tipoExamenViewset
+from labClinico.views.api.parametroViewset import parametroViewset
+from labClinico.views.api.parametroExamenViewset import ParametroExamenViewset
+
+router = DefaultRouter()
+router.register(r'valorReferencia',valorReferenciaViewset, basename='valorReferencia')
+router.register(r'unidadMedida',unidadMedidaViewset, basename='unidadMedida'),
+router.register(r'tipoExamen',tipoExamenViewset,basename='tipoExamen'),
+router.register(r'parametro', parametroViewset, basename='parametro'),
+router.register(r'parametroExamen', ParametroExamenViewset, basename='parametroExamen')
 
 urlpatterns = [
     path('', renderConsultarRegistro),
     path('index/', renderRegistro, name='registroUsuarios'),
-    path('paciente/', renderAgregarPaciente)
+    path('paciente/', renderAgregarPaciente),
+    path('tipoexamen/', renderTipoExamen),
+    path('valorReferencia/', renderAgregarValor),
+    path('api/',include(router.urls)),
+    path('examen/', renderAgregarExamen, name='agregarExamen'),
 ]

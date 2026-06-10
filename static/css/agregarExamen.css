@@ -1,0 +1,82 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    font: 'roboto';
+    box-sizing: border-box;
+    background-color: #FFF;
+    color: #000;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1{
+    font-size: 3rem;
+}
+
+.registroExamen{
+    width: 700px;
+    height: fit-content;
+    margin: auto;
+}
+
+.data-section{
+    width: 100%;
+    min-width: 0;
+    margin: auto;
+    border: 0px;
+}
+
+.main-data{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.main-data select{
+    box-sizing: border-box;
+    height: 62px;
+    display: block !important;
+}
+
+.input-registro{
+    height: 40px;
+    font-size: larger;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid rgb(225, 225, 225);
+}
+
+.main-input{
+    width: 97%;
+    text-align: center;
+}
+
+.data-paciente{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.input-nombres{
+    font-size: medium;
+}
+
+.paciente-data{
+    margin-top: 10px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.saveButton{
+    width: 180px;
+    height: 35px;
+    background-color: rgb(193, 197, 255);
+    color: #000;
+    font-weight: 500;
+    display: block;
+    font-size: large;
+    border: 1px solid #e3e3e3;
+    margin: auto;
+    border-radius: 6px;
+    cursor: pointer;
+}

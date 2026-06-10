@@ -1,0 +1,329 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{%static '/css/normalize.css' %}?v={{ version }}">
+    <link rel="stylesheet" href="{%static '/css/header.css' %}">
+    <link rel="stylesheet" href="{%static '/css/tipoExamen.css' %}">
+    <script src="{%static '/js/agregarTipoExamen/cargarValoresReferencia.js'%}"></script>
+    <script src="{%static '/js/agregarTipoExamen/guardarUnidad.js'%}"></script>
+    <script src="{%static '/js/agregarTipoExamen/cargarUnidades.js'%}"></script>
+    <script src="{%static '/js/agregarTipoExamen/agregarTipo.js'%}"></script>
+    <script src="{%static '/js/agregarTipoExamen/agregarParametro.js'%}"></script>
+    <script src="{%static '/js/agregarTipoExamen/agregarParametroExamen.js'%}"></script>
+    <title>agregar tipo de examen</title>
+</head>
+<body>
+    <header>
+        <div class="header-display">
+            <div class="options">
+                <nav class="nav-options">
+                        <ul class="ul-options">
+                            <li class="li-options" id="li-options0"><a href="/">Home</a></li>
+                            <li class="li-options" id="li-options2"><a href="/paciente">agregar paciente</a></li>
+                            <li class="li-options" id="li-options3"><a href="#">agregar examen</a></li>
+                            <li class="li-options" id="li-options4"><a href="#">editar establecimiento</a></li>
+                            <script>
+                                function removeMore(){
+                                    if (window.innerWidth > 1120){
+                                        document.getElementById('li-more').style.display = 'none';
+                                    }
+                                    else{
+                                        document.getElementById('li-more').style.display = 'block';
+                                    }
+                                }
+                                function load(){
+                                    const width = 840;
+                                    if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD"){
+                                        const div = document.createElement('div');
+                                        const a = document.createElement('a');
+                                    }
+                                    else{
+                                        if (window.innerWidth > 840 && document.getElementById('li-container').lastChild.textContent === "RESPONSABILIDAD"){
+                                            document.getElementById('li-container').lastChild.remove();
+                                        }
+                                }
+                            }
+                                window.addEventListener("resize", removeMore);
+                                window.addEventListener("resize", load);
+                                document.addEventListener('DOMContentLoaded',load);
+                            </script>
+                            <script>
+                                document.getElementById('li-more').addEventListener('click', (event)=>{
+                                    document.getElementById('click-counter').textContent = (parseInt(document.getElementById('click-counter').textContent) + 1).toString();
+                                    const doc = document.getElementById('li-container');
+                                    const click_count = parseInt(document.getElementById('click-counter').textContent);
+                                    doc.classList.toggle('active');
+                                });
+                            </script>
+                            <script>
+                                const element = document.getElementById('li-more');
+                                const li = window.getComputedStyle(document.getElementById('li-more'));
+                                const observer = new MutationObserver(()=>{
+                                    if(li.display === 'none'){
+                                        document.getElementById('li-container').style.display = 'none';
+                                    }
+                                    else{
+                                        document.getElementById('li-container').style.display = 'flex';
+                                    }
+                                });
+                                observer.observe(element, {attributes : true});
+                            </script>
+                        </ul>
+                </nav>
+                <button class="responsive-button" id="responsive-button"></button>
+                <script>
+                    document.getElementById('responsive-button').addEventListener('click', function(){
+                        const menu = document.getElementById('responsive-menu');
+                        menu.classList.toggle('acti');
+                        document.getElementById('responsive-button').style.left = '100%';
+                    });
+                </script>
+                <div class="responsive-menu" id="responsive-menu">
+                    <button class="button-close-menu" id="button-close-menu"><i class="fa-solid fa-xmark"></i></button>
+                    <script>
+                        document.getElementById('button-close-menu').addEventListener('click', function(){
+                        const menu = document.getElementById('responsive-menu');
+                        menu.classList.toggle('acti');
+                        document.getElementById('responsive-button').style.left = '90%';
+                    });
+                    </script>
+                    <div class="responsive-structure" id="responsive-structure">
+                            <ul class="ul-structure" id="ul-structure">
+                                <li class="li-options-responsive" id="li1"><a href="/"></a>home</li>
+                                <li class="li-options-responsive" id="li2"><a href="#">agregar paciente</a></li>
+                                <li class="li-options-responsive" id="li3"><a href="#">agregar examen</a></li>
+                                <li class="li-options-responsive" id="li4"><a href="#">editar establecimiento</a></li>
+                            </ul>
+                    </div>
+                </div>
+        </div>
+    </header>
+    <div class="layer1" id="layer1">
+        <meta name="csrf_token" content="{{ csrf_token }}">
+        <div class="crearUnidad" id="crearUnidad">
+            <div>
+                <span id="span">nombre de la unidad (en abreviatura)</span>
+                <input type="text" id="nombre-unidad" class="filter-field" placeholder="ingresar nombre" required/>
+            </div>
+            <div>
+                <span id="span2">magnitud de la unidad</span>
+                <input type="text" id="nombre-magnitud" class="filter-field" placeholder="ingresar magnitud" required/>
+            </div>
+            <div class="buttons-unidad">
+                <button class="buttonUnidad button0" id="cerrar" type="button">cancelar</button>
+                <button class="buttonUnidad button1" id="guardarUnidad" type="button">guardar</button>
+            </div>
+            <div>
+                <span class="mensaje-error" id="mensaje-error-unidad">debe agregar la magnitud y el nombre de la unidad</span>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        document.getElementById('cerrar').addEventListener('click', ()=>{
+            document.getElementById('layer1').style.display = "none";
+        });
+    </script>
+    <section>
+        <h1 class="title" id="h1__title">Agregar/editar tipo de examen</h1>
+        <div class="form__owner">
+            <form id="tipoExamen" method="post">
+                <div class="form__inside">
+                    <div class="tipoExamen1" id="seccion1">
+                        <fieldset class="seccion1Field">
+                            <input type="text" class="seccion1Input" id="nombreTipo" placeholder="ingrese el nombre del tipo de examen" />
+                        </fieldset>
+                        <fieldset class="seccion1Field">
+                            <input type="text" class="seccion1Input" id="patologiaTipo" placeholder="ingrese la patologia del examen" />
+                        </fieldset>
+                        <fieldset class="seccion1Field">
+                            <input type="number" min="0.01" max="100" class="seccion1Input" id="costoTipo" placeholder="ingrese el costo del examen" />
+                        </fieldset>
+                    </div>
+                    <div class="tipoExamen2" id="tipoExamen2">
+                        <fieldset class="seccion1Field">
+                            <div class="parametros__box">
+                                <input type="text" placeholder="ingrese el nombre del parametro" required/>
+                                <div class="listaElementos">
+                                    <select class="comboSelect unidadSelect" id="selectUnidad"></select>
+                                    <span class="span-link">agregar unidad de medida</span>
+                                </div>
+                                <div class="listaElementos listaValores">
+                                    <select class="comboSelect valoresSelect" id="valores">
+                                    </select>
+                                    <span id="valorReferenciaSpan"></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="seccion1Field botonSeccion">
+                            <div class="parametros__button">
+                                <button class="agregar__parametros" id="agregar__parametros" type="button">agregar parametro</button>
+                            </div>
+                        </fieldset>
+                        <fieldset class="seccion1Field">
+                            <div class="parametros__button">
+                                <button class="agregar__parametros" id="agregar__valores" type="button">valor referencia (+)</button>
+                            </div>
+                        </fieldset>
+                        <fieldset class="seccion1Field">
+                            <div class="parametros__button">
+                                <button class="agregar__parametros guardarBtn" id="guardar" type="button">guardar</button>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <script>
+            document.getElementById('agregar__valores').addEventListener('click', (e)=>{
+                window.location.href = "/valorReferencia";
+            });
+        </script>
+        <script>
+            document.getElementById('agregar__parametros').addEventListener('click', (e)=>{
+                let fieldset = document.createElement('fieldset');
+                fieldset.className = "seccion1Field"; 
+                let parametros = document.createElement('div');
+                parametros.classList.add('parametros__box');
+                let inputNombre = document.createElement('input');
+                inputNombre.placeholder = 'ingrese el nombre del parametro';
+                inputNombre.type = 'text';
+                inputNombre.required = true;
+                let listaUnidades = document.createElement('div');
+                listaUnidades.className = "listaElementos";
+                let select1 = document.getElementById('selectUnidad').cloneNode(true);
+                select1.id = "";
+                let span = document.createElement('span');
+                span.textContent = "agregar unidad de medida";
+                span.className = "span-link";
+                listaUnidades.appendChild(select1);
+                listaUnidades.appendChild(span);
+                let listaValores = document.createElement('div'); 
+                listaValores.classList.add("listaElementos");
+                listaValores.classList.add("listaValores");
+                let select2 = document.getElementById('valores').cloneNode(true);
+                select2.id = "";
+                let span1 = document.createElement('span');
+                span1.textContent = select2.options[select2.selectedIndex].dataset.id;
+                select2.addEventListener('change', (e)=>{
+                    span1.textContent = select2.options[select2.selectedIndex].dataset.id;
+                });
+                listaValores.appendChild(select2);
+                listaValores.appendChild(span1);
+                parametros.appendChild(inputNombre);
+                parametros.appendChild(listaUnidades);
+                parametros.appendChild(listaValores);
+                fieldset.appendChild(parametros);
+                document.getElementById('tipoExamen2').insertBefore(fieldset, document.getElementById('tipoExamen2').children[document.getElementById('tipoExamen2').children.length - 3]);
+            });
+            document.querySelectorAll('.listaValores').forEach(element =>{
+                element.children[0].addEventListener('change', (e)=>{
+                    alert(element.children[0].options[element.children[0].selectedIndex].dataset.id);
+                    element.children[1].textContent = element.children[0].options[element.children[0].selectedIndex].dataset.id;
+                });
+            });
+            document.getElementById('guardar').addEventListener('click', async()=>{
+                let params = [];
+                let paramsExamen = [];
+                let tipoExamen = {
+                    'nombre' : document.getElementById('nombreTipo').value,
+                    'patologia' : document.getElementById('patologiaTipo').value,
+                    'costo' : document.getElementById('costoTipo').value
+                }
+                let resp1 = await saveTipoExamen(tipoExamen);
+                for (let i = 0; i < document.getElementById('tipoExamen2').children.length - 3; i++){
+                    alert(document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].options[document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].selectedIndex].dataset.id);
+                    let parametro = {
+                        'nombreParametro' : document.getElementById('tipoExamen2').children[i].children[0].children[0].value,
+                        'unidad' : document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].options[document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].selectedIndex].dataset.id,
+                        'valorReferencia' : document.getElementById('tipoExamen2').children[i].children[0].children[2].children[0].options[document.getElementById('tipoExamen2').children[i].children[0].children[2].children[0].selectedIndex].id   
+                    };
+                    params.push(parametro);
+                }
+                let resp = await addParametros(params);
+                resp.forEach((item)=>{
+                    alert(resp1.idTipo);
+                    paramsExamen.push({
+                        "parametro": item["idParametro"],
+                        "tipoExamen" : resp1.idTipo
+                    });
+                });
+                let resp2 = await saveParamExamen(paramsExamen);
+            });
+        </script>
+        <script>
+            document.addEventListener('click', (e)=>{
+                if (e.target.classList.contains('span-link') === true){
+                    document.getElementById('mensaje-error-unidad').style.display = 'none';
+                    document.getElementById('layer1').style.display = 'block';
+                }
+            });
+            document.getElementById('valorReferenciaSpan').addEventListener('click', ()=>{
+                window.location.href = '';
+            });
+            document.addEventListener('DOMContentLoaded', async()=>{
+                let data = await getValores();
+                for(let i = 0; i < data.length; i++){
+                    let opt = document.createElement('option');
+                    opt.value = data[i]["valorMinimo"] + " - " + data[i]["valorMaximo"];
+                    opt.textContent = data[i]["valorMinimo"] + " - " + data[i]["valorMaximo"];
+                    opt.setAttribute('data-id', "(" + data[i]["edadMinima"] + " a " + data[i]["edadMaxima"] + " años), " + data[i]["sexo"]);
+                    opt.id = data[i]["idValor"];
+                    document.getElementById('valores').append(opt);
+                }
+                let data2 = await getUnidades();
+                for(let i = 0; i < data2.length; i++){
+                    let opt = document.createElement('option');
+                    opt.value = data2[i]["nombre"];
+                    opt.textContent = data2[i]["nombre"];
+                    opt.setAttribute('data-id', data2[i]["idUnidad"]);
+                    document.getElementById('selectUnidad').append(opt); 
+                }
+                document.getElementById('valorReferenciaSpan').textContent = document.getElementById('valores').options[document.getElementById('valores').selectedIndex].dataset.id;
+            });
+        </script>
+        <script>
+            function findValue(data, val){
+                //compara si el valor ya existe
+                let i = 0;
+                data.forEach(element => {
+                    if (element.value === val){
+                        i = i + 1;
+                    }
+                });
+                if (i > 0){
+                    return false
+                }
+                else{
+                    return true;
+                }
+            }
+            document.getElementById('guardarUnidad').addEventListener('click', async()=>{
+                let nombre = document.getElementById('nombre-unidad').value;
+                let magnitudNombre = document.getElementById('nombre-magnitud').value;
+                let unidad = {
+                    'nombre' : nombre,
+                    'magnitud' : magnitudNombre
+                }
+                if (unidad.magnitud == "" || unidad.nombreUnidad == ""){
+                    document.getElementById('mensaje-error-unidad').style.display = 'block';
+                }
+                else{
+                    document.getElementById('layer1').style.display = 'none';
+                    document.getElementById('nombre-unidad').value = "";
+                    document.getElementById('nombre-magnitud').value = "";
+                    let resp = await saveUnidad(unidad);
+                    let opt = document.createElement("option");
+                    opt.value = resp.nombre;
+                    opt.textContent = resp.nombre;
+                    opt.setAttribute('data-id', resp.idUnidad);
+                    document.getElementById('selectUnidad').append(opt);
+                }
+            });
+        </script>
+    </section>
+</body>
+</html>

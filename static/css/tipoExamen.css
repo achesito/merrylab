@@ -1,0 +1,209 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    font: 'roboto';
+    box-sizing: border-box;
+    background-color: #FFF;
+    color: #000;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1{
+    font-size: 3rem;
+}
+
+.form__owner{
+    display: block;
+    width: 600px;
+    height: max-content;
+    padding: 20px;
+    margin: 60px auto 0 auto;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+}
+
+.form__inside{
+    width: 600px !important;
+    min-width: 0;
+    height: fit-content;
+    min-height: 200px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.tipoExamen1{
+    padding: 10px;
+    width: max-content;
+    margin: auto;
+    min-height: 100px;
+    height: fit-content;
+    min-width: 0;
+}
+
+.seccion1Field{
+    height: 55px;
+    display: block;
+    border: 0px;
+    width: 100%;
+    padding: 0px;
+}
+
+.seccion1Input{
+    display: block;
+    height: 30px;
+    padding: 5px;
+    text-align: center;
+    width: 400px;
+    border-top: 0px;
+    border-left: 0px;
+    border-right: 0px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.parametros__box{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    width: 500px;
+    height: 70px;
+    margin: 10px auto 10px auto;
+}
+
+.listaElementos{
+    margin-left: 20px;
+}
+
+.parametros__box input{
+    width: 120px;
+    display: block;
+    height: 30px;
+    padding: 5px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+}
+
+.parametros__box select{
+    border: 1px solid #e0e0e0;
+    width: 100%;
+    height: 20px !important;
+}
+
+.valoresSelect{
+    padding: 1px;
+    font-weight: 500;
+    width: 170px !important;
+    font-size: 10px !important;
+}
+
+.parametros__box span{
+    display: block;
+    cursor: pointer;
+    font-size: clamp(7px, 0.5vw + .1rem, 14px);
+    color: #348903;
+    font-weight: 600;
+    padding-top: 4px;
+}
+
+.botonSeccion{
+    margin-top: 30px;
+}
+
+.parametros__button{
+    width: 420px;
+    height: 40px;
+    margin: auto;
+}
+
+
+.tipoExamen2{
+    height: fit-content;
+    width: 100%;
+}
+
+.agregar__parametros{
+    display: block;
+    cursor: pointer;
+    margin: auto;
+    height: max-content;
+    width: max-content;
+    background-color: #000;
+    color: #FFF;
+    padding: 7px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.layer1{
+    display: none;
+    position: fixed;
+    z-index: 10;
+    background-color: hsla(0, 8%, 20%, 0.382);
+    height: 100vh;
+    align-items: center;
+    min-height: 100%;
+    width: 100%;
+}
+
+.crearUnidad{
+    width: 300px;
+    margin: 140px auto 0px auto;
+    border-radius: 10px;
+    height: 240px;
+    border: 2px solid #e0e0e0;
+    background-color: #ffffff;
+}
+
+.crearUnidad span{
+    text-align: center;
+    padding-bottom: 9px;
+}
+
+.crearUnidad div{
+    padding-top: 16px;
+    flex-wrap: wrap;
+    height: max-content;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.crearUnidad input{
+    padding: 3px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.buttonUnidad{
+    border-radius: 10px;
+    padding: 7px;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+}
+
+.button0{
+    background-color: #000;
+    color: #fff;
+}
+
+.button1{
+    margin-left: 6px;
+    background-color: #fff;
+    color: #be3636;
+}
+
+.guardarBtn{
+    background-color: #50922a;
+    color: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 5px !important;
+}
+
+.mensaje-error{
+    text-align: center;
+    color: #be3636;
+    font-size: 10px;
+    display: none;
+}
