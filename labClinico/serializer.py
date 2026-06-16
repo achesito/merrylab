@@ -53,3 +53,11 @@ class tipoExamenSerializer(serializers.ModelSerializer):
         
     def create(self, validated_data):
         return super().create(validated_data)
+    
+class PacienteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Paciente
+        fields = ['idPaciente','nombre','sexo','fechaNacimiento','correoElectronico','dui', 'apellido','apellidoMaterno']
+        
+    def create(self, validated_data):
+        return super().create(validated_data)

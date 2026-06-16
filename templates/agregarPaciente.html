@@ -1,441 +1,66 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{%static '/css/normalize.css' %}?v={{ version }}">
     <link rel="stylesheet" href="{%static '/css/agregarPaciente.css'%}?v={{ version }}">
     <link rel="stylesheet" href="{%static '/css/header.css' %}">
-    <title>maintenance registration</title>
+    <title>Agregar Paciente</title>
 </head>
+
 <body>
     <header>
-        <div class="header-display">
-            <div class="options">
-                <nav class="nav-options">
-                        <ul class="ul-options">
-                            <li class="li-options" id="li-options0"><a href="/">Home</a></li>
-                            <li class="li-options" id="li-options2"><a href="#">agregar tipo de examen</a></li>
-                            <li class="li-options" id="li-options3"><a href="#">agregar examen</a></li>
-                            <li class="li-options" id="li-options4"><a href="#">editar establecimiento</a></li>
-                            <script>
-                                function removeMore(){
-                                    if (window.innerWidth > 1120){
-                                        document.getElementById('li-more').style.display = 'none';
-                                    }
-                                    else{
-                                        document.getElementById('li-more').style.display = 'block';
-                                    }
-                                }
-                                function load(){
-                                    const width = 840;
-                                    if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD"){
-                                        const div = document.createElement('div');
-                                        const a = document.createElement('a');
-                                    }
-                                    else{
-                                        if (window.innerWidth > 840 && document.getElementById('li-container').lastChild.textContent === "RESPONSABILIDAD"){
-                                            document.getElementById('li-container').lastChild.remove();
-                                        }
-                                }
-                            }
-                                window.addEventListener("resize", removeMore);
-                                window.addEventListener("resize", load);
-                                document.addEventListener('DOMContentLoaded',load);
-                            </script>
-                            <script>
-                                document.getElementById('li-more').addEventListener('click', (event)=>{
-                                    document.getElementById('click-counter').textContent = (parseInt(document.getElementById('click-counter').textContent) + 1).toString();
-                                    const doc = document.getElementById('li-container');
-                                    const click_count = parseInt(document.getElementById('click-counter').textContent);
-                                    doc.classList.toggle('active');
-                                });
-                            </script>
-                            <script>
-                                const element = document.getElementById('li-more');
-                                const li = window.getComputedStyle(document.getElementById('li-more'));
-                                const observer = new MutationObserver(()=>{
-                                    if(li.display === 'none'){
-                                        document.getElementById('li-container').style.display = 'none';
-                                    }
-                                    else{
-                                        document.getElementById('li-container').style.display = 'flex';
-                                    }
-                                });
-                                observer.observe(element, {attributes : true});
-                            </script>
-                        </ul>
-                </nav>
-                <button class="responsive-button" id="responsive-button"></button>
-                <script>
-                    document.getElementById('responsive-button').addEventListener('click', function(){
-                        const menu = document.getElementById('responsive-menu');
-                        menu.classList.toggle('acti');
-                        document.getElementById('responsive-button').style.left = '100%';
-                    });
-                </script>
-                <div class="responsive-menu" id="responsive-menu">
-                    <button class="button-close-menu" id="button-close-menu"><i class="fa-solid fa-xmark"></i></button>
-                    <script>
-                        document.getElementById('button-close-menu').addEventListener('click', function(){
-                        const menu = document.getElementById('responsive-menu');
-                        menu.classList.toggle('acti');
-                        document.getElementById('responsive-button').style.left = '90%';
-                    });
-                    </script>
-                    <div class="responsive-structure" id="responsive-structure">
-                            <ul class="ul-structure" id="ul-structure">
-                                <li class="li-options-responsive" id="li1"><a href="/"></a>hom</li>
-                                <li class="li-options-responsive" id="li2"><a href="#">add x</a></li>
-                                <li class="li-options-responsive" id="li3"><a href="#">create report</a></li>
-                                <li class="li-options-responsive" id="li4"><a href="#">agenda</a></li>
-                            </ul>
-                    </div>
-                </div>
-        </div>
+        {% include "components/navbar.html" %}
     </header>
-    <span id="click-counter">0</span>
-    <div>
-        <form class="maintenance__form" id="form__maintenance" method="post">
-            {%csrf_token%}
-            <meta name="csrf_token" content="{{ csrf_token }}">
-            <h2>registro de pacientes</h2>
+    
+    <div class="container-wrapper">
+        <div id="message-container"></div>
+        
+        <form class="maintenance__form" id="form__maintenance">
+            <h2>Registro de Pacientes</h2>
+            
             <fieldset class="fieldset__form">
-                <input class="input__form" id="nombrePaciente" placeholder="nombre" required/>
+                <input class="input__form" id="nombre" placeholder="Nombre" required />
             </fieldset>
+            
             <fieldset class="fieldset__form">
-                <select name="type" id="status" class="input__form" required>
-                    <option data-id="pending">masculino</option>
-                    <option data-id="completed">femenino</option>
+                <input class="input__form" id="apellido" placeholder="Apellido Paterno" required />
+            </fieldset>
+            
+            <fieldset class="fieldset__form">
+                <input class="input__form" id="apellidoMaterno" placeholder="Apellido Materno" required />
+            </fieldset>
+            
+            <fieldset class="fieldset__form">
+                <select id="sexo" class="input__form" required>
+                    <option value="">Seleccionar Sexo</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
                 </select>
             </fieldset>
+            
             <fieldset class="fieldset__form">
-                <input type="date" id="date" class="input__form input__date"/>
+                <input type="date" id="fechaNacimiento" class="input__form input__date" required />
             </fieldset>
+            
             <fieldset class="fieldset__form">
-                <input type="email" class="input__form" id="email__paciente" placeholder="correo electronico" required/>
+                <input type="email" class="input__form" id="correoElectronico" placeholder="Correo Electrónico" required />
             </fieldset>
+            
             <fieldset class="fieldset__form">
-                <input class="input__form" id="apellidoPaterno" placeholder="apellido paterno" required/>
+                <input class="input__form" id="dui" placeholder="DUI (formato: 12345678-9)" />
             </fieldset>
-            <fieldset class="fieldset__form">
-                <input class="input__form" id="apellidoMaterno" placeholder="apellido materno" required/>
-            </fieldset>
-            <!--<fieldset class="fieldset__form">
-                <input type="text" class="input__form" id="vehicle__input" placeholder="car plate" required/>
-                <ul id="platescontainer" class="plates__container">
-                    <li class="plate__space plate1"></li>
-                    <li class="plate__space plate2"></li>
-                    <li class="plate__space plate3"></li>
-                </ul>
-            </fieldset>-->
+            
             <fieldset class="fieldset__form fieldset__cost">
-                <input type="submit" id="add__input" class="add__input" value="add"/>
-                <script>
-                    document.getElementById('form__maintenance').addEventListener('submit', async (e) =>{
-                        //evitamos que se cargue automaticamente al apretar el boton por si algun proceso no ha acabado
-                        e.preventDefault();
-                        let acumCot = 0;
-                        let acum = 0;
-                        let nombrePaciente = document.getElementById('nombrePaciente').value;
-                        let status = document.getElementById('status').value;
-                        let dat = document.getElementById('date').value;
-                        let cost = parseFloat(document.getElementById('cost_job').value);
-                        let Type = document.getElementById('type__maintenance').value;
-                        let payment = document.getElementById('payment__input').value;
-                        if (document.getElementById('spare__table').children.length > 1){
-                            document.querySelectorAll('.details__header').forEach(e =>{
-                                if (acum > 0){
-                                    acumCot += parseFloat(e.children[1].textContent) * parseFloat(e.children[2].children[0].value);
-                                }
-                                acum +=1;
-                            }); 
-                        }
-                        acumCot += cost;
-                        let Car = document.getElementById('vehicle__input').value;
-                        const Mant = {
-                            nombrePaciente : nombrePaciente,
-                            cost_job : cost,
-                            task_status : status,
-                            date: dat,
-                            type : Type,
-                            total : acumCot.toFixed(2),
-                            vehicle : Car,
-                            payment_method : payment
-                        };
-                        let metod = "";
-                        if (len > 3){
-                            metod = 'PUT';
-                        }
-                        else{
-                            metod = 'POST';
-                        }
-                        const response = await insertMant(Mant, metod, data);
-                        e.preventDefault();
-                        acum = 0;
-                        if (document.getElementById('spare__table').children.length > 0){
-                            document.querySelectorAll('.details__header').forEach(async(e) =>{
-                                if (acum > 0){
-                                    let quant = parseInt(e.children[2].children[0].value);
-                                    let tot = parseFloat(e.children[1].textContent) * parseFloat(e.children[2].children[0].value);
-                                    let code = e.children[0].dataset.id;
-                                    let maint = response.idMaintenance;
-                                    const details = {
-                                        quantity : quant,
-                                        total : tot.toFixed(2),
-                                        spare : code,
-                                        maintenance : maint
-                                    };
-                                    if (len > 3){
-                                        const resp = await updateDetails(details, response.idMaintenance, code)
-                                    }
-                                    else{
-                                        let resp = await insertDetails(details);
-                                    }
-                                }
-                                acum += 1;
-                            });
-                        }
-                        window.location.reload();
-                    });
-                </script>
+                <input type="submit" id="add__input" class="add__input" value="Agregar Paciente" />
             </fieldset>
         </form>
-        <div class="black__space" id="black_space">
-            <div class="spare__elements" id="spare__elements">
-                <nav class="nav__spares">
-                    <div class="data__space">
-                        <input type="text" class="search__input" id="searched__spare" maxlength="50" placeholder="search spare by name"/>
-                        <div class="search__input search__box">
-                            <select class="select__typeCategorie" id="searched__category">
-
-                            </select>
-                        </div>
-                    </div>
-                    <div class="button__spareSection">
-                            <button type="button" class="search__input spare__searcher" id="search__spares">submit</button>
-                        </div>
-                    <div class="button__spareSection warning__text" >no name and categorie typed</div>
-                    <div class="data__space spare__frame" id="data__space">
-                        <div class="subdata__space" id="frame__content">
-                            <div class="data__cell">name</div>
-                            <div class="data__cell">categorie</div>
-                            <div class="data__cell">price</div>
-                            <div class="data__cell">selected</div>
-                        </div>
-                    </div>
-                    <div class="data__space spare__buttons">
-                         <!-- desde aqui mañana 25/11/25 -->
-                        <button class="button__spare" id="addSpare">add to list</button>
-                        <button class="button__spare cancel__addition">cancel</button>
-                    </div>
-                </nav>
-                <!--seccion utilizada para manejar animaciones y enviar datos-->
-                <script>
-                    async function createOptions(){
-                        let resp = await getTypes();
-                        for (let i = 0; resp.length; i++){
-                            for (let j = 0; j < resp[i][1].length; j++){
-                                let opt = document.createElement('option');
-                                opt.textContent = resp[i][1][j];
-                                opt.value = resp[i][1][j];
-                                document.getElementById('searched__category').append(opt);
-                            }
-                        }
-                    }
-
-                    function getName(arg){
-                        if (String(arg).length === 0) return ""
-                        else return String(arg);
-                    }
-                    function delData(categ, newCateg){
-                        document.querySelectorAll('.subdata__space').forEach(e =>{
-                            if (String(e.children[0].textContent) != "name") e.remove();
-                        });
-                    }
-                </script>
-                <script>
-                async function setFields(categ, nam){
-                    if (String(document.getElementById("searched__category").value).length == 0){
-                        document.querySelectorAll('.warning__text')[0].style.display = 'block';
-                    }
-                    else{
-                        let leng = 15;
-                        let auto_parts = await searchByCategorie(categ, nam);
-                        if (document.getElementById('searched__category').classList.length > 0){
-                            //save the old category and compares with the new one to verify if the table needs to update the data from a new category
-                            delData(document.getElementById('searched__category').classList[0], categ);
-                            document.getElementById('searched__category').classList.replace(document.getElementById('searched__category').classList[0], categ);
-                        }
-                        else document.getElementById('searched__category').classList.add(String(categ));
-                        if (leng > auto_parts.length) leng = auto_parts.length;
-                        for (let i = 0; i < leng; i++){
-                            if (auto_parts[i].stock > 0){
-                                let row = document.createElement('div');
-                                row.className = "subdata__space";
-                                let input = document.createElement('input');
-                                input.type = 'checkbox';
-                                input.className = 'spare__selected';
-                                input.classList.add(setClassName(String(auto_parts[i].name), "low line"));
-                                let field1, field2 , field3, field4;
-                                field1 = document.createElement('div');
-                                field2 = document.createElement('div');
-                                field3 = document.createElement('div');
-                                field4 = document.createElement('div');
-                                field1.className = "data__cell";
-                                field2.className = "data__cell";
-                                field3.className = "data__cell";
-                                field4.className = "data__cell";
-                                field1.textContent = auto_parts[i].name;
-                                field2.textContent = auto_parts[i].categorie;
-                                field3.textContent = auto_parts[i].price;
-                                input.setAttribute('data-id', auto_parts[i].stock);
-                                field4.append(input);
-                                field1.setAttribute('data-id', auto_parts[i].code);
-                                row.append(field1);
-                                row.append(field2);
-                                row.append(field3);
-                                row.append(field4);
-                                document.getElementById('data__space').append(row);
-                            }
-                        }
-                    }
-                }
-                function includeSpares(){
-                    let leng = document.getElementById('data__space').childElementCount;
-                    let spares = [];
-                    for (let i = 1; i < leng; i++){
-                        if (document.getElementById('data__space').children[i].children[3].children[0].checked){
-                            let element = {
-                                code : String(document.getElementById('data__space').children[i].children[0].dataset.id),
-                                name : String(document.getElementById('data__space').children[i].children[0].textContent),
-                                price : String(document.getElementById('data__space').children[i].children[2].textContent),
-                                stock : String(document.getElementById('data__space').children[i].children[3].children[0].dataset.id)
-                            };
-                            spares.push(element);
-                        }
-                    }
-                    for(let i of spares){
-                        //checks if the actual spare selected its already inside the table
-                        let inside = false;
-                        document.querySelectorAll('.details__header').forEach(e =>{
-                            if (e.children[0].dataset.id === i.code) inside = true;
-                        });
-                        if (inside === false){
-                            let center = document.createElement('div');
-                            center.classList.add('details__header');
-                            let product1 = document.createElement('div');
-                            let product2 = document.createElement('div');
-                            let product3 = document.createElement('div');
-                            let range = document.createElement('input');
-                            range.classList.add('number__data');
-                            range.type = 'number';
-                            range.min = '1';
-                            //modifie later
-                            range.max = i.stock;
-                            range.value = '1';
-                            product3.append(range);
-                            product1.classList.add('sec__product');
-                            product1.setAttribute('data-id', i.code);
-                            product2.classList.add('sec__product');
-                            product3.classList.add('sec__product');
-                            product1.textContent = i.name;
-                            product2.textContent = i.price;
-                            center.append(product1);
-                            center.append(product2);
-                            center.append(product3);
-                            document.getElementById('spare__table').append(center);
-                        }
-                    }
-                    document.getElementById('black_space').classList.remove('show');
-                    if (document.getElementById('spare__table').classList.contains('show') === false){
-                        document.getElementById('spare__table').classList.add('show');
-                    }
-                }
-                //document.addEventListener('DOMContentLoaded',setFields(""));
-                document.getElementById("search__spares").addEventListener('click',()=> setFields(document.getElementById("searched__category").value, getName(document.getElementById("searched__spare").value)));
-                document.getElementById('addSpare').addEventListener('click', includeSpares);
-                </script>
-                <script>
-                    let remo = false;
-                    let numb = 0;
-                    let k = 0;
-                    async function setCategories() {
-                        let res = await getListCat(document.getElementById('searched__category').value);
-                        if (res.length > 4) k = 4;
-                        else k = res.length;
-                        if (document.getElementById('searched__category').value.length > 0){
-                            for (let i = 0; i < k; i++){
-                                let li = document.getElementById('li__categorie' + String(i + 1));
-                                li.style.border = "1px solid #efe6ff";
-                                li.style.padding = "7px";
-                                li.textContent = res[i].name;
-                            }
-                        }
-                        numb = 0;
-                        document.getElementById('categorie__list').addEventListener('click', (e)=>{
-                            if(e.target.classList.contains('li__categorie') && numb < 1){
-                                document.getElementById('searched__category').value = e.target.textContent;
-                                numb += 1;
-                                document.querySelectorAll('.li__categorie').forEach(el => el.textContent = '');
-                                document.querySelectorAll('.li__categorie').forEach(el =>  el.style.padding = "0px");
-                                document.querySelectorAll('.li__categorie').forEach(el =>  el.style.border = "0px");
-                            }
-                        });
-                    }
-                    document.getElementById('searched__category').addEventListener('keydown', (e)=>{
-                        if(e.key === 'BACKSPACE' || e.key === 'DELETE'){
-                            remo = false;
-                        }
-                    });
-                    document.getElementById('searched__category').addEventListener('input', async(e)=>{
-                        document.getElementById('categorie__list').childNodes.forEach(x=>{
-                            x.textContent = "";
-                        });
-                        if (document.getElementById('searched__category').value.length === 0){
-                            document.querySelectorAll('.li__categorie').forEach(el =>  el.style.padding = "0px");
-                            document.querySelectorAll('.li__categorie').forEach(el =>  el.style.border = "0px");
-                            return;
-                        }
-                        else{
-                            await setCategories();
-                        }
-                    });
-                </script>
-            </div>
-        </div>
-        <script>
-            document.getElementById('parts').addEventListener('click', (e)=>{
-                document.getElementById('black_space').classList.toggle('show');
-                document.querySelectorAll('.subdata__space').forEach(e =>{
-                    //just to delete data and not header
-                    if (String(e.children[0].textContent) != "name") e.remove();
-                });
-            });
-            document.querySelector('.cancel__addition').addEventListener('click', (e)=>{
-                document.getElementById('black_space').classList.remove('show');
-                document.getElementById('searched__spare').value= "";
-                document.getElementById('searched__category').value= "";
-                document.querySelectorAll('.subdata__space').forEach(e =>{
-                    //just to delete data and not header
-                    if (String(e.children[0].textContent) != "name") e.remove();
-                });
-                 document.querySelectorAll('.warning__text')[0].style.display = 'none';
-            });
-            document.querySelector('.black__space').addEventListener('click', (e)=>{
-                if (e.target.classList[0] === "black__space"){
-                    document.getElementById('black_space').classList.remove('show');
-                    document.getElementById('searched__spare').value= "";
-                    document.getElementById('searched__category').value= "";
-                }
-            });
-        </script>
-        <script>
-            document.addEventListener('DOMContentLoaded', createOptions());
-        </script>
-
     </div>
     
+    <script src="{%static '/js/paciente/agregarPaciente.js'%}"></script>
 </body>
+
 </html>

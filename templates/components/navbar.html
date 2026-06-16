@@ -1,0 +1,98 @@
+{%load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="/static/css/header.css"> -->
+    <!-- <link rel="stylesheet" href="{%static '/css/header.css' %}?v={{ version }}"> -->
+    <title>Agregar Paciente</title>
+</head>
+
+<body>
+    <div class="header-display">
+        <div class="options">
+            <nav class="nav-options">
+                <ul class="ul-options">
+                    <li class="li-options" id="li-options0"><a href="/">Home</a></li>
+                    <li class="li-options" id="li-options2"><a href="#">agregar tipo de examen</a></li>
+                    <li class="li-options" id="li-options3"><a href="#">agregar examen</a></li>
+                    <li class="li-options" id="li-options4"><a href="#">editar establecimiento</a></li>
+                    <script>
+                        function removeMore() {
+                            if (window.innerWidth > 1120) {
+                                document.getElementById('li-more').style.display = 'none';
+                            }
+                            else {
+                                document.getElementById('li-more').style.display = 'block';
+                            }
+                        }
+                        function load() {
+                            const width = 840;
+                            if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD") {
+                                const div = document.createElement('div');
+                                const a = document.createElement('a');
+                            }
+                            else {
+                                if (window.innerWidth > 840 && document.getElementById('li-container').lastChild.textContent === "RESPONSABILIDAD") {
+                                    document.getElementById('li-container').lastChild.remove();
+                                }
+                            }
+                        }
+                        window.addEventListener("resize", removeMore);
+                        window.addEventListener("resize", load);
+                        document.addEventListener('DOMContentLoaded', load);
+                    </script>
+                    <script>
+                        document.getElementById('li-more').addEventListener('click', (event) => {
+                            document.getElementById('click-counter').textContent = (parseInt(document.getElementById('click-counter').textContent) + 1).toString();
+                            const doc = document.getElementById('li-container');
+                            const click_count = parseInt(document.getElementById('click-counter').textContent);
+                            doc.classList.toggle('active');
+                        });
+                    </script>
+                    <script>
+                        const element = document.getElementById('li-more');
+                        const li = window.getComputedStyle(document.getElementById('li-more'));
+                        const observer = new MutationObserver(() => {
+                            if (li.display === 'none') {
+                                document.getElementById('li-container').style.display = 'none';
+                            }
+                            else {
+                                document.getElementById('li-container').style.display = 'flex';
+                            }
+                        });
+                        observer.observe(element, { attributes: true });
+                    </script>
+                </ul>
+            </nav>
+            <button class="responsive-button" id="responsive-button"></button>
+            <script>
+                document.getElementById('responsive-button').addEventListener('click', function () {
+                    const menu = document.getElementById('responsive-menu');
+                    menu.classList.toggle('acti');
+                    document.getElementById('responsive-button').style.left = '100%';
+                });
+            </script>
+            <div class="responsive-menu" id="responsive-menu">
+                <button class="button-close-menu" id="button-close-menu"><i class="fa-solid fa-xmark"></i></button>
+                <script>
+                    document.getElementById('button-close-menu').addEventListener('click', function () {
+                        const menu = document.getElementById('responsive-menu');
+                        menu.classList.toggle('acti');
+                        document.getElementById('responsive-button').style.left = '90%';
+                    });
+                </script>
+                <div class="responsive-structure" id="responsive-structure">
+                    <ul class="ul-structure" id="ul-structure">
+                        <li class="li-options-responsive" id="li1"><a href="/"></a>hom</li>
+                        <li class="li-options-responsive" id="li2"><a href="#">add x</a></li>
+                        <li class="li-options-responsive" id="li3"><a href="#">create report</a></li>
+                        <li class="li-options-responsive" id="li4"><a href="#">agenda</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>
