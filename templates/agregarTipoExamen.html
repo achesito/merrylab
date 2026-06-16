@@ -120,7 +120,6 @@
                 <span class="mensaje-error" id="mensaje-error-unidad">debe agregar la magnitud y el nombre de la unidad</span>
             </div>
         </div>
-
     </div>
     <script>
         document.getElementById('cerrar').addEventListener('click', ()=>{
@@ -221,7 +220,6 @@
             });
             document.querySelectorAll('.listaValores').forEach(element =>{
                 element.children[0].addEventListener('change', (e)=>{
-                    alert(element.children[0].options[element.children[0].selectedIndex].dataset.id);
                     element.children[1].textContent = element.children[0].options[element.children[0].selectedIndex].dataset.id;
                 });
             });
@@ -235,7 +233,6 @@
                 }
                 let resp1 = await saveTipoExamen(tipoExamen);
                 for (let i = 0; i < document.getElementById('tipoExamen2').children.length - 3; i++){
-                    alert(document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].options[document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].selectedIndex].dataset.id);
                     let parametro = {
                         'nombreParametro' : document.getElementById('tipoExamen2').children[i].children[0].children[0].value,
                         'unidad' : document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].options[document.getElementById('tipoExamen2').children[i].children[0].children[1].children[0].selectedIndex].dataset.id,
@@ -245,7 +242,6 @@
                 }
                 let resp = await addParametros(params);
                 resp.forEach((item)=>{
-                    alert(resp1.idTipo);
                     paramsExamen.push({
                         "parametro": item["idParametro"],
                         "tipoExamen" : resp1.idTipo
@@ -321,6 +317,7 @@
                     opt.textContent = resp.nombre;
                     opt.setAttribute('data-id', resp.idUnidad);
                     document.getElementById('selectUnidad').append(opt);
+                    window.location.reload();
                 }
             });
         </script>
