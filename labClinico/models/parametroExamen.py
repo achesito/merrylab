@@ -10,7 +10,6 @@ class paramExamenQuerySet(models.QuerySet):
         data = self.filter(tipoExamen=id)
         elements = data.select_related('parametro')
         elementos = []
-        print(str(len(data)) + "verga")
         for n in elements:
             elementos.append(n.parametro)
         return elementos

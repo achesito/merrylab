@@ -216,9 +216,10 @@
                     'laboratorio' : "1",
                     'paciente' : "1"
                 };
+                
                 let resp = await addExamen(examen);
                 document.querySelectorAll('.result').forEach(item =>{
-                    alert(resp);
+                    alert(resp.id);
                     resultados.push({
                         'valor' : item.value,
                         'examen' : resp.idExamen,

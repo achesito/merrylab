@@ -1,4 +1,9 @@
 from django.db import models
+
+class pacienteQueryset(models.QuerySet):
+    def todos(self):
+        return self.all()
+
 class Paciente(models.Model):
     idPaciente = models.AutoField(primary_key=True)
     nombre = models.CharField(max_length=50, unique=False, null=False)
@@ -9,3 +14,4 @@ class Paciente(models.Model):
     apellido = models.CharField(max_length=50, unique=False, null=False)
     apellidoMaterno = models.CharField(max_length=50, unique=False, null=False)
     
+    objects = pacienteQueryset.as_manager()

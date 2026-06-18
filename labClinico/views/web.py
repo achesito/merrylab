@@ -17,3 +17,6 @@ def renderAgregarValor(request):
 
 def renderAgregarExamen(request):
     return render(request, 'agregarExamen.html')
+
+def renderConsultar(request, entity):
+    return render(request, 'consultarRegistro.html', {'entity' : entity})

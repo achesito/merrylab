@@ -9,6 +9,7 @@ from labClinico.views.api.parametroViewset import parametroViewset
 from labClinico.views.api.parametroExamenViewset import ParametroExamenViewset
 from labClinico.views.api.examenViewset import examenViewset
 from labClinico.views.api.resultadoViewset import resultadoViewset
+from labClinico.views.api.pacienteViewset import pacienteViewset
 
 router = DefaultRouter()
 router.register(r'valorReferencia',valorReferenciaViewset, basename='valorReferencia')
@@ -18,13 +19,17 @@ router.register(r'parametro', parametroViewset, basename='parametro'),
 router.register(r'parametroExamen', ParametroExamenViewset, basename='parametroExamen'),
 router.register(r'examen', examenViewset, basename='examen'),
 router.register(r'resultado', resultadoViewset, basename='resultado')
+router.register(r'paciente', pacienteViewset, basename='paciente')
+
 
 urlpatterns = [
-    path('', renderConsultarRegistro),
+    path('consultarRegistro/', renderConsultarRegistro),
+    path('consultarRegistro/<int:entity>/', renderConsultar),
+    
     path('index/', renderRegistro, name='registroUsuarios'),
-    path('paciente/', renderAgregarPaciente),
     path('tipoexamen/', renderTipoExamen),
     path('valorReferencia/', renderAgregarValor),
     path('api/',include(router.urls)),
     path('examen/', renderAgregarExamen, name='agregarExamen'),
+    path('agregarPaciente/', renderAgregarPaciente),
 ]

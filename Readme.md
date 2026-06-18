@@ -86,3 +86,6 @@ Modelos: Si realizas cambios en models.py, siempre ejecuta:
 python manage.py makemigrations y sube los archivos generados en la carpeta migrations/.
 
 Git: No subir carpetas venv/, __pycache__ ni el archivo db.sqlite3(aunque esto ya esta dentro del .gitignore).
+
+# Comandos que se pueden utilizar:
+Para generar registros con base a una seed: python manage.py seedGeneral

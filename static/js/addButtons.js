@@ -10,9 +10,9 @@ function addButtons(index, limit, lengList){
         let plus = 0;
         if (limit % lengList != 0) plus = 1;
         let quantityButton = Math.floor(limit / lengList) > 8 ? 8 : Math.floor(limit / lengList) + plus;
-        if (begin > 0 && (quantityButton + begin) <= limit) quantityButton = quantityButton + begin;
+        if (begin > 0 && (quantityButton + begin) <= (Math.floor(limit / lengList) + plus)) quantityButton = quantityButton + begin;
         else {
-            if(begin > 0) quantityButton = limit;
+            if(begin > 0) quantityButton = Math.floor(limit / lengList) + plus;
             if(quantityButton >= 8) begin = quantityButton - 8;
         }
         for (let i = begin; i < quantityButton; i++){

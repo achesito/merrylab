@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="{%static '/css/normalize.css'%}?v={{ version }}">
     <link rel="stylesheet" href="{%static '/css/consultarRegistro.css'%}?v={{ version }}">
     <link rel="stylesheet" href="{%static '/css/filterBox.css'%}?v={{ version }}">
-    <script type="module" src="{% static '/js/paginate.js'%}"></script>
+    <script src="{%static '/js/addButtons.js'%}"></script>
+    <script src="{%static '/js/consultarRegistro/paginacion.js'%}"></script>
     <script src="{%static '/js/addButtons.js'%}"></script>
     <title>consultar pacientes/examenes/tipos de examenes</title>
 </head>
@@ -61,9 +62,80 @@
             <script>                
                 let param = window.location.pathname.split("/")[2];
                 document.addEventListener('DOMContentLoaded', async(e)=>{
-                    
+                    let order = 0;
+                    let params = window.location.pathname.split('/');
+                    let data = new URLSearchParams(window.location.search);
+                    let row = document.createElement('div');
+                    let resp = "";
+                    let indx = 0;
+                    row.id = 'main_section';
+                    row.classList.add('main_section');
+                    if (params[2] === "1" || params.length === 3){
+                        let url = "/api/examen/";
+                        let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
+                        resp = await getElements(url, indx, 2);
+                    }
+                    else if(params[2] === "2"){
+                        let url = "/api/tipoExamen/";
+                        let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
+                    }
+                    else{
+                        if(params[2] === "3"){
+
+                        }
+                    }
+                    if (resp.total === 0){
+                        let h1 = document.createElement('h1');
+                        h1.textContent = "no maintenance or vehicle currently";
+                        document.getElementById('title__h1').append(h1);
+                    }
+                    else{
+                        let data = new URLSearchParams(window.location.search);
+                        let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
+                        let limit = resp.length;
+                        let lenglist = 3;
+                        for (let i = 0; i < resp.items.length; i++){
+                            if (order === 3){
+                                order = 0;
+                                document.getElementById('nav__grid').append(row)
+                                row = document.createElement('div');
+                                row.classList.add('main_section');
+                            }
+                            let div = document.createElement("div");
+                            div.className = "card";
+                            div.setAttribute('data-id', resp.items[i].id);
+                            let st0 = document.createElement("strong");
+                            st0.textContent = "Estado: " + resp.items[i].estado;
+                            let st1 = document.createElement("strong");
+                            st1.textContent = "Paciente: " + resp.items[i].paciente;
+                            let p1 = document.createElement("p");
+                            let st2 = document.createElement("strong");
+                            st2.textContent = "Tipo: " + resp.items[i].nombre;
+                            let p2 = document.createElement("p");
+                            let st3 = document.createElement("strong");
+                            st3.textContent = "fecha: " + resp.items[i].fecha;
+                            let p3 = document.createElement("p");
+                            p1.append(st1);
+                            p2.append(st2);
+                            p3.append(st3);
+                            let buton = document.createElement("button");
+                            buton.textContent = "check";
+                            div.append(st0);
+                            div.append(p1);
+                            div.append(p2);
+                            div.append(p3);
+                            div.append(buton);
+                            row.append(div);
+                            if (i === (resp.items.length - 1) && order < 3){
+                                document.getElementById('nav__grid').append(row)
+                            }
+                            order += 1;
+                        }
+                        addButtons(indx, resp.total, 2);
+                    } 
                 });
                 document.getElementById('send-field').addEventListener('click', ()=>{
+
                 });
                 document.addEventListener('click', (e)=>{
                     if (e.target.id === 'select-brand'){
@@ -108,7 +180,7 @@
                         <ul class="ul-options">
                                 <li class="li-options" id="li-options0"><a href="#">home</a></li>
                                 <li class="li-options" id="li-options1"><a href="#">nuevo examen</a></li>
-                                <li class="li-options" id="li-options2"><a href="/paciente">nuevo paciente</a></li>
+                                <li class="li-options" id="li-options2"><a href="/agregarPaciente">nuevo paciente</a></li>
                                 <li class="li-options" id="li-options3"><a href="/tipoexamen">nuevo tipo de examen</a></li>
                                 <li class="li-options" id="li-options4"><a href="#">editar establecimiento</a></li>
                                 <li class="li-options">
@@ -190,52 +262,22 @@
             <div class="text__info" id="text__info"></div>
             <button class="info__direction" id="info__direction">check</button>
         </div>
-        <script>
-            document.getElementById('closer').addEventListener('click', (e)=>{
-                document.getElementById('agenda__notifications').style.display = 'none';
-            });
-
-            document.addEventListener('DOMContentLoaded', async(e)=>{
-                getNotifications();
-                hide = setTimeout(() => {
-                    document.getElementById("agenda__notifications").classList.add("acti");
-                }, 1500);
-            });
-            document.getElementById("agenda__notifications").addEventListener('mouseenter',(e)=>{
-                clearTimeout(hide);
-            });
-            document.getElementById("agenda__notifications").addEventListener('mouseleave',(e)=>{
-                hide = setTimeout(() => { 
-                    document.getElementById("agenda__notifications").classList.add("acti");
-                }, 1500);
-            });
-            async function getNotifications() {
-                let resp = await notifications();
-                if (resp[0] > 0 || resp[1] > 0){
-                    document.getElementById('agenda__notifications').style.display = "flex";
-                }
-                document.getElementById('text__info').textContent = "se han hecho " + String(resp[0]) + " examenes hoy "; 
-            }
-            document.getElementById('info__direction').addEventListener('click', (e)=>{
-                window.location.href = "/agenda";
-            });
-        </script>
     <section>
         <div class="buttonEntities">
                     <div class="boton__container" id="btn__container">
                         <button class="registration__button" id="1__examen">examen</button>
                         <button class="registration__button tipo__examen" id="2__tipo">tipo de examen</button>
-                        <button class="registration__button vehicle__2" id="2__paciente">paciente</button>
+                        <button class="registration__button tipo__paciente" id="3__paciente">paciente</button>
                     </div>
                     <div class="edit-container" id="edit-container">
                         <p class="text-element" id="pagination-data"></p>
                     </div>
                     <script>
                         document.getElementsByClassName('registration__button')[0].addEventListener('click', function(event){
-                            window.location.href = "/checkRegistration/" + String(event.target.id)[0] + "/";
+                            window.location.href = "/consultarRegistro/" + String(event.target.id)[0] + "/";
                         });
                         document.getElementsByClassName('registration__button')[1].addEventListener('click', function(event){
-                            window.location.href = "/checkRegistration/" + String(event.target.id)[0] + "/";
+                            window.location.href = "/consultarRegistro/" + String(event.target.id)[0] + "/";
                         });
                         document.getElementById('filters').addEventListener('click', (e)=>{
                             document.getElementById('confirmDelete').style.display = "none";
@@ -279,10 +321,13 @@
                     </div>
                     <script>
                         document.getElementsByClassName('registration__button')[0].addEventListener('click', function(event){
-                            window.location.href = "/checkRegistration/" + String(event.target.id)[0] + "/";
+                            window.location.href = "/consultarRegistro/" + String(event.target.id)[0] + "/";
                         });
                         document.getElementsByClassName('registration__button')[1].addEventListener('click', function(event){
-                            window.location.href = "/checkRegistration/" + String(event.target.id)[0] + "/";
+                            window.location.href = "/consultarRegistro/" + String(event.target.id)[0] + "/";
+                        });
+                        document.getElementsByClassName('registration__button')[2].addEventListener('click', function(event){
+                            window.location.href = "/consultarRegistro/" + String(event.target.id)[0] + "/";
                         });
                         document.getElementById('filters').addEventListener('click', (e)=>{
                             document.getElementById('confirmDelete').style.display = "none";
@@ -329,6 +374,11 @@
                 }
             }
         }
+    </script>
+    <script>
+        document.getElementById('1__examen').addEventListener('click', ()=>{
+            window.location.href = "/consultarRegistro/" + "1/";
+        });
     </script>
 </body>
 </html>

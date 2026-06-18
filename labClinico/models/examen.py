@@ -7,7 +7,16 @@ from .paciente import Paciente
 class examenQuerySet(models.QuerySet):
     def todos(self):
         return self.all()
-
+    
+    def get_tipo(self, idTipo):
+        data = self.filter(tipoExamen=idTipo).select_related('tipoExamen').first()
+        return data.tipoExamen.nombre
+    
+    def get_paciente(self, idPaciente):
+        data = self.filter(paciente=idPaciente).select_related('paciente').first()
+        string = data.paciente.nombre + " " + data.paciente.apellido
+        return string
+        
 class Examen(models.Model):
     idExamen = models.AutoField(primary_key=True)
     fecha = models.DateField(null=False)

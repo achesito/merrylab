@@ -183,221 +183,12 @@ h1{
     text-align: center;
 }
 
-@media (max-width : 840px){
-
-    .li-options{
-        margin: 0 10px 0 5px;
-        font-size: clamp(10px, 1vw + .44rem, 16px);
-        padding: 0;
-    }
-
-    .options{
-        height: 60px;
-    }
-
-    .img-header-container{
-        height: 60px;
-    }
-    .img-header-container img{
-        height: 80%;
-        margin: 7% auto 0 auto;
-    }
-
-    .search__sec{
-        padding: 6px;
-    }
-
-    .ul-options{
-        justify-content: space-evenly;
-        align-content: center;
-    }
-
-    .div-options{
-        margin: 10px;
-    }
-
-    .li-container{
-        top: 60px !important;
-        transform: translateX(200px);
-    }
-    .li-container.active{
-        height: 90px;
-    }
-
-    .img__container{
-        width: 77%;
-        min-width: 0;
-        height: 150px !important;
-        min-height: 0;
-    }
-
-    .registration__mant{
-        width: 100%;
-        height: 250px !important;
-        min-width: 0;
-        min-height: 0;
-        font-size: clamp(9px, 1vw + .33rem, 16px);
-    }
-
-    .title__details{
-        font-size: clamp(10px, 1vw + 2rem, 40px) !important;
-    }
-    
-}
-
 .responsive-button{
     display: none;
 }
 
 .responsive-menu{
     display: none;
-}
-
-
-@media (max-width : 640px){
-
-    h1{
-        font-size: clamp(10px, 1vw + 2rem, 40px) !important;
-    }
-
-    html{
-        overflow-x: hidden;
-        min-height: 100dvh;
-    }
-
-    body{
-        overflow-y: hidden;
-    }
-
-    .nav__parts{
-        width: 80dvw !important;
-    }
-
-    .nav-options{
-        display: none;
-    }
-    .boton-container{
-        display: none;
-    }
-    .options{
-        justify-content: space-between;
-    }
-    .responsive-button{
-        text-align: right !important;
-        display: block !important;
-        margin: auto auto auto 0;
-        cursor: pointer;
-        height: 40px;
-        border: 0;
-        width: 40px;
-        min-width: 0;
-        background: url('img/icon.png');
-        padding-right: 7px;
-        background-size: contain;
-        position: relative;
-        left: 100%;
-    }
-
-    .responsive-menu{
-        z-index: 1000;
-        background-color: antiquewhite;
-        width: 100vw;
-        height: 100000px;
-        min-width: 0;
-        box-shadow: 3px 1px 6px 1px #000;
-        background-color: #FFF;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        transform: translateX(1);
-        transition: width 1s ease;
-    }
-    .responsive-menu.acti{
-        width: 0;
-    }
-    
-    .button-close-menu{
-        width: 60px;
-        margin-left: auto;
-        margin-right: 4%;
-        border: none;
-        height: 60px;
-        cursor: pointer;
-        background: url('img/close.png');
-        background-size: contain;
-    }
-
-    .responsive-structure{
-        display: block;
-    }
-
-    .ul-structure{
-        display: flex;
-        flex-direction: column;
-        flex-wrap: wrap;
-        min-width: 0;
-        position: relative;
-        width: fit-content;
-        list-style: none;
-        text-align: center;
-        padding-left: 6%;
-        word-wrap: break-word;
-        word-break: break-all;
-    }
-
-    .li-options-responsive{
-        width: max-content;
-        min-width: 0;
-        font-size: clamp(3px, 2vw + .67rem, 30px);
-        font-weight: 600;
-        padding: 20px 0 20px 0px;
-    }
-
-    .button-container-responsive{
-        border-top: 2px #000 solid;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .button-header-responsive{
-        height: max-content;
-        width: max-content;
-        position: relative;
-        padding: 6px;
-        background-color: #000;
-        border-radius: 10px;
-        color: #FFF;
-        font-weight: 700;
-        left: 14px;
-        margin: 30px 0 2px 0;
-    }
-
-    .img__container{
-        width: 77%;
-        min-width: 0;
-        height: 100px !important;
-        min-height: 0;
-    }
-
-    .registration__mant{
-        width: 100%;
-        height: 200px !important;
-        min-width: 33%;
-        min-height: 10%;
-        font-size: clamp(6px, 1vw + .1rem, 16px);
-    }
-
-    .search__vehicle{
-        margin-top: 20px;
-        padding: 7px ;
-    }
-
-    .searched__resp{
-        margin-top: 20px;
-        padding: 7px;
-        border-radius: 10px;
-        background-color: #FFF;
-    }
 }
 
 .img__section, .img__section1{
@@ -441,7 +232,7 @@ h1{
     padding: 0px 15px 0px 15px;
 }
 
-.vehicle__2{
+.tipo__paciente{
     border-left: 0px;
     border-radius: 0px 10px 10px 0px !important;
 }
@@ -481,13 +272,56 @@ h1{
 }
 
 .nav__grid{
-    display: block;
-    width: 90dvw;
-    margin: 20px auto 0 auto;
-    min-width: 0;
-    min-height: 0;
-    height: max-content;
-    background-color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 40px auto 0 auto;
+    width: 80dvw;
+    gap: 20px;
+    max-height: 900px;
+    overflow-x: auto;
+}
+
+.main_section{
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto;
+    width: 80dvw;
+    gap: 20px;
+    max-height: 900px;
+    overflow-x: auto;
+    flex-direction: row;
+    justify-content: center;
+    align-content: space-around;
+    align-items: center;
+}
+
+.card{
+    text-align: center;
+    background-color: #faeaff;
+    border-radius: 10px;
+    border: 2px solid #eee;
+    width: 260px;
+    padding: 10px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card strong {
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.card p {
+    margin: 5px 0;
+}
+
+.card button {
+    margin-top: 10px;
+    padding: 6px 18px;
+    background: #8335f9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 .registration__mant{
@@ -515,16 +349,6 @@ h1{
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.img__container{
-    width: 77%;
-    min-width: 0;
-    height: 300px;
-    object-fit: fill;
-    min-height: 50px;
-    margin: auto;
-    margin: 20px auto 10px auto;
 }
 
 .img__container img{
@@ -564,22 +388,6 @@ h1{
     gap: 10px;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-}
-
-@media (max-width: 1100px) {
-    .img__container{
-        width: 77%;
-        min-width: 0;
-        height: 200px;
-        min-height: 50px;
-    }
-
-    .registration__mant{
-        width: 100%;
-        height: 300px;
-        min-width: 0;
-        min-height: 0;
-    }
 }
 
 .nav__parts{
