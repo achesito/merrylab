@@ -25,11 +25,14 @@ router.register(r'paciente', pacienteViewset, basename='paciente')
 urlpatterns = [
     path('consultarRegistro/', renderConsultarRegistro),
     path('consultarRegistro/<int:entity>/', renderConsultar),
-    
+    path('tipoexamen/<int:entity>/', renderExamenTipo),
+    path('examen/<int:entity>/', renderExamen),
+    path('agregarPaciente/<int:entity>/', renderPaciente),
     path('index/', renderRegistro, name='registroUsuarios'),
     path('tipoexamen/', renderTipoExamen),
     path('valorReferencia/', renderAgregarValor),
     path('api/',include(router.urls)),
     path('examen/', renderAgregarExamen, name='agregarExamen'),
     path('agregarPaciente/', renderAgregarPaciente),
+    path('agregarEstablecimiento/', renderEstablecimiento)
 ]

@@ -11,6 +11,7 @@
     <script src="{%static '/js/agregarExamen/getParamsExamen.js'%}"></script>
     <script src="{%static '/js/agregarExamen/agregarExamen.js'%}"></script>
     <script src="{%static '/js/agregarExamen/agregarResultados.js'%}"></script>
+    <script src="{%static '/js/agregarExamen/cargarExamen.js'%}"></script>
     <title>agregarExamen</title>
 </head>
 <body>
@@ -19,10 +20,10 @@
             <div class="options">
                 <nav class="nav-options">
                         <ul class="ul-options">
-                            <li class="li-options" id="li-options0"><a href="/">Home</a></li>
-                            <li class="li-options" id="li-options2"><a href="#">agregar tipo de examen</a></li>
-                            <li class="li-options" id="li-options3"><a href="#">agregar paciente</a></li>
-                            <li class="li-options" id="li-options4"><a href="#">editar establecimiento</a></li>
+                            <li class="li-options" id="li-options0"><a href="/consultarRegistro">Home</a></li>
+                            <li class="li-options" id="li-options2"><a href="/tipoexamen">agregar tipo de examen</a></li>
+                            <li class="li-options" id="li-options3"><a href="/agregarPaciente">agregar paciente</a></li>
+                            <li class="li-options" id="li-options4"><a href="/agregarEstablecimiento">editar establecimiento</a></li>
                             <script>
                                 function removeMore(){
                                     if (window.innerWidth > 1120){
@@ -134,6 +135,7 @@
                 </fieldset>
                 <fieldset class="data-section">
                     <input type="text" class="input-registro main-input" id="dui" placeholder="dui paciente (opcional)"/>
+                    <span id="span">ingrese los valores recogidos para el examen realizado</span>
                 </fieldset>
                 <fieldset class="data-section" id="tipoExamenDatos">
 
@@ -178,17 +180,23 @@
                 }
             }
             document.addEventListener('DOMContentLoaded', async()=>{
-                let date =  new Date().toLocaleDateString("en-CA");
-                document.getElementById('fechaEjecucion').max = date;
-                let resp = await getTiposExamenes();
-                resp.forEach(element => {
-                    let opt = document.createElement('option');
-                    opt.value = element["nombre"];
-                    opt.setAttribute('data-id', element["idTipo"]);
-                    opt.textContent = element["nombre"];
-                    document.getElementById('tipoExamen').appendChild(opt);
-                });
-                setParams();
+                let params = location.pathname.split('/');
+                if (params[2] != ""){
+                    construirFormExamen(params[2]);
+                }
+                else{
+                    let date =  new Date().toLocaleDateString("en-CA");
+                    document.getElementById('fechaEjecucion').max = date;
+                    let resp = await getTiposExamenes();
+                    resp.forEach(element => {
+                        let opt = document.createElement('option');
+                        opt.value = element["nombre"];
+                        opt.setAttribute('data-id', element["idTipo"]);
+                        opt.textContent = element["nombre"];
+                        document.getElementById('tipoExamen').appendChild(opt);
+                    });
+                    setParams();
+                }
             });
             document.getElementById('tipoExamen').addEventListener('change', async()=>{
                 clean();

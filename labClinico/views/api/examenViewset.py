@@ -36,4 +36,19 @@ class examenViewset(viewsets.ModelViewSet):
             'items' : elements,
             'total' : self.get_queryset().todos().count()  
         })
-    
+        
+    @action(detail=False, methods=['get'], url_path='pacienteExamen')
+    def getByPaciente(self, request):
+        paciente1 = request.GET.get('paciente')
+        pacient = self.get_queryset().filter(paciente=paciente1).select_related('paciente').first()
+        element = {
+            'nombre' : pacient.paciente.nombre,
+            'apellido' : pacient.paciente.apellido,
+            'apellidoMaterno' : pacient.paciente.apellidoMaterno,
+            'fecha' : pacient.paciente.fechaNacimiento,
+            'correo' : pacient.paciente.correoElectronico,
+            'dui' : pacient.paciente.dui
+        }
+        return Response({
+            'paciente' : element
+        })

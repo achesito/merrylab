@@ -12,6 +12,22 @@ class pacienteViewset(viewsets.ModelViewSet):
         query: pacienteQueryset = Paciente.objects
         return query.todos()
     
+    def list(self, request, *args, **kwargs):
+        start = request.GET.get('start')
+        order = request.GET.get('order')
+        level = 0
+        if(int(start) == 0):
+            level = (self.get_queryset().todos().count % int(order)) if self.get_queryset().todos().count() < int(order) else int(order)
+        else:
+            result = self.get_queryset().todos().count() - (int(order) * int(start))
+            level = int(order) + (int(order) * int(start)) if result > int(order) else self.get_queryset().todos().count()
+        items = self.get_queryset().todos()[(int(order) * int(start)) : level]
+        serializer = self.get_serializer(items, many=True)
+        return Response({
+            'items' : serializer.data,
+            'total' : self.get_queryset().todos().count()  
+        })    
+                
     @action(detail=False, methods=['get'], url_path='getByData')
     def getByData(self, request):
         Dui = request.GET.get('dui')

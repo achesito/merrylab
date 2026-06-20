@@ -3,21 +3,30 @@ document.addEventListener("DOMContentLoaded", function () {
 	const messageContainer = document.getElementById("message-container");
 
 	form.addEventListener("submit", async function (e) {
+		let met = "";
+		let id = "";
 		e.preventDefault();
-
+		let params = location.pathname.split('/');
+		if (params[2] != ""){
+			met = 'PUT';
+			id = params[2] + "/";
+		}
+		else{
+			met = 'POST';
+		}
 		const formData = {
 			nombre: document.getElementById("nombre").value,
 			apellido: document.getElementById("apellido").value,
 			apellidoMaterno: document.getElementById("apellidoMaterno").value,
 			sexo: document.getElementById("sexo").value,
 			fechaNacimiento: document.getElementById("fechaNacimiento").value,
-			correoElectronico: document.getElementById("correoElectronico").value,
+			correoElectronico: document.getElementById("correoElectronico").value || null,
 			dui: document.getElementById("dui").value || null,
 		};
 
 		try {
-			const response = await fetch("/api/paciente/", {
-				method: "POST",
+			const response = await fetch("/api/paciente/" + id , {
+				method: met,
 				headers: {
 					"Content-Type": "application/json",
 					"X-CSRFToken": getCookie("csrftoken"),

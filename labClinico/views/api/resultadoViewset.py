@@ -21,4 +21,11 @@ class resultadoViewset(viewsets.ModelViewSet):
         headers = self.get_success_headers(serializer.data)
         return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
     
+    @action(detail=False, methods=['get'], url_path='numExamen')
+    def getByExamen(self, request):
+        exa = request.GET.get('examen')
+        items = self.get_queryset().todos().filter(examen=exa)
+        serializer = self.get_serializer(items, many=True)
+        return Response(serializer.data)
+    
     

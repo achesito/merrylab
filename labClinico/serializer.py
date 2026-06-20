@@ -66,6 +66,8 @@ class resultadoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Resultado
         fields = ['idResultado', 'valor', 'examen', 'parametro']
+        
+        
 class PacienteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Paciente
@@ -73,4 +75,12 @@ class PacienteSerializer(serializers.ModelSerializer):
         
     def create(self, validated_data):
         return super().create(validated_data)
+    
+class establishmentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Laboratorio
+        fields = ['id','name','address','phone_number','economic_activity','mail', 'tax_added', 'currencyName', 'legalIdentifier', 'taxIdentifier']
+        
+        def create(self, validated_data):
+            return Laboratorio.objects.create(**validated_data)
     

@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="{%static '/css/filterBox.css'%}?v={{ version }}">
     <script src="{%static '/js/addButtons.js'%}"></script>
     <script src="{%static '/js/consultarRegistro/paginacion.js'%}"></script>
-    <script src="{%static '/js/addButtons.js'%}"></script>
     <title>consultar pacientes/examenes/tipos de examenes</title>
 </head>
 <body>
@@ -70,18 +69,21 @@
                     let indx = 0;
                     row.id = 'main_section';
                     row.classList.add('main_section');
-                    if (params[2] === "1" || params.length === 3){
+                    if (params[2] === "1" || params[2] === ""){
                         let url = "/api/examen/";
                         let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
-                        resp = await getElements(url, indx, 2);
+                        resp = await getElements(url, indx, 6);
                     }
                     else if(params[2] === "2"){
                         let url = "/api/tipoExamen/";
                         let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
+                        resp = await getElements(url, indx, 1);
                     }
                     else{
                         if(params[2] === "3"){
-
+                            let url = "/api/paciente/";
+                            let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
+                            resp = await getElements(url, indx, 1);
                         }
                     }
                     if (resp.total === 0){
@@ -103,23 +105,26 @@
                             }
                             let div = document.createElement("div");
                             div.className = "card";
-                            div.setAttribute('data-id', resp.items[i].id);
+                            let dataid = params[2] === "1" || params[2] === "" ? resp.items[i].id : params[2] === "2" ? resp.items[i].idTipo : params[2] === "3" ? resp.items[i].idPaciente : ""; 
+                            div.setAttribute('data-id', dataid);
                             let st0 = document.createElement("strong");
-                            st0.textContent = "Estado: " + resp.items[i].estado;
+                            st0.textContent = params[2] === "1" || params[2] === "" ?  "Estado: " + resp.items[i].estado : params[2] === "2" ? "Titulo: " + resp.items[i].nombre : params[2] === "3" ? "nombre: " + resp.items[i].nombre : "";
                             let st1 = document.createElement("strong");
-                            st1.textContent = "Paciente: " + resp.items[i].paciente;
+                            st1.textContent = params[2] === "1" || params[2] === "" ?  "Paciente: " + resp.items[i].paciente : params[2] === "2" ? "Patologia: " + resp.items[i].patologia : params[2] === "3" ? "Apellido: " + resp.items[i].apellido : "";
                             let p1 = document.createElement("p");
                             let st2 = document.createElement("strong");
-                            st2.textContent = "Tipo: " + resp.items[i].nombre;
+                            st2.textContent = params[2] === "1" || params[2] === "" ?  "Tipo: " + resp.items[i].nombre : params[2] === "2" ? "Costo: " + resp.items[i].costo : params[2] === "3" ? "fecha nacimiento: " + resp.items[i].fechaNacimiento : "";
                             let p2 = document.createElement("p");
                             let st3 = document.createElement("strong");
-                            st3.textContent = "fecha: " + resp.items[i].fecha;
+                            st3.textContent = params[2] === "1" || params[2] === "" ?  "fecha: " + resp.items[i].fecha : params[2] === "2" ? "Examen disponible": params[2] === "3" ? "correo/dui: " + (resp.items[i].dui === "" ? resp.items[i].correoElectronico : resp.items[i].dui) : "";
                             let p3 = document.createElement("p");
                             p1.append(st1);
                             p2.append(st2);
                             p3.append(st3);
                             let buton = document.createElement("button");
                             buton.textContent = "check";
+                            buton.classList.add('card-button')
+                            buton.setAttribute('data-id', dataid);
                             div.append(st0);
                             div.append(p1);
                             div.append(p2);
@@ -131,8 +136,14 @@
                             }
                             order += 1;
                         }
-                        addButtons(indx, resp.total, 2);
+                        addButtons(indx, resp.total, 1);
                     } 
+                });
+                document.addEventListener('click', (e)=>{
+                    if(e.target.classList.contains('card-button')){
+                        let params = window.location.pathname.split('/');
+                        window.location.href = params[2] === "1" ? "/examen/" + e.target.dataset.id + "/" : params[2] === "2" ? "/tipoexamen/" + e.target.dataset.id + "/" : params[2] === "3" ? "/agregarPaciente/" + e.target.dataset.id + "/" : "";
+                    }
                 });
                 document.getElementById('send-field').addEventListener('click', ()=>{
 
