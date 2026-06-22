@@ -1,6 +1,9 @@
 function getCSRFToken(){
     return document.querySelector('meta[name="csrf_token"]').getAttribute('content');
 }
+function getAuthToken() {
+    return localStorage.getItem('token');
+}
 
 async function getElements(url,start, order) {
     let data = new URLSearchParams({
@@ -12,7 +15,8 @@ async function getElements(url,start, order) {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-            'X-CSRFToken' : getCSRFToken()
+            'X-CSRFToken' : getCSRFToken(),
+    'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();

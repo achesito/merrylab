@@ -33,6 +33,7 @@ def renderPaciente(request, entity):
 def renderEstablecimiento(request):
     return render(request, 'agregarEstablecimiento.html')
 
+<<<<<<< HEAD
 def pacienteFilter(request):
     nombre = request.GET.get('nombre')
     apellido = request.GET.get('apellido')
@@ -79,3 +80,7 @@ def examenFilter(request):
 
 def renderLaboratorio(request):
     return render(request,'agregarEstablecimient.html')
+=======
+def renderLogin(request):
+    return render(request,'login.html')
+>>>>>>> dfbb0d70c4a559c5cc4fdd70d2dc30d722fabf4b

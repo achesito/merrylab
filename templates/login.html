@@ -6,13 +6,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <link rel="stylesheet" href="{% static '/singup_styles.css' %}?v={{ version }}"> -->
     <link rel="stylesheet" href="/static/css/signup_style.css">
     <link rel="stylesheet" href="/static/css/login_style.css">
-    <!-- <link rel="stylesheet" href="{%static '/login_style.css' %}?v={{ version }}"> -->
-
-    <script src="{%static 'autotaller/js/InsertUsuario.js'%}"></script>
-    <title>login</title>
+    <script src="{% static 'js/login.js' %}"></script>
+    <title>Login</title>
 </head>
 
 <body>
@@ -34,50 +31,27 @@
                     <meta name="csrf_token" content="{{ csrf_token }}">
                     <h2>Iniciar sesion</h2>
                     <span class="text__span">*todos los campos son obligatorios*</span>
-                    <!-- <fieldset class="form__fieldset">
-                        <input type="text" id="input__user" name="userName" class="fieldset__input"
-                            placeholder="introduzca su nombre de usuario" required />
-                    </fieldset>
                     <fieldset class="form__fieldset">
-                        <input type="password" id="input__password" name="password" class="fieldset__input"
-                            placeholder="introduzca su contraseña" required />
-                    </fieldset> -->
-                    <fieldset class="form__fieldset">
-                        <input type="text" id="input__user" name="userName" class="fieldset__input"
+                        <input type="text" id="input__user" name="username" class="fieldset__input"
                             placeholder="introduzca su nombre de usuario" required />
-                    
+
                         <input type="password" id="input__password" name="password" class="fieldset__input"
                             placeholder="Introduzca su contraseña" required />
                     </fieldset>
-                    <div class="fieldset__sign">
+                    <!-- <div class="fieldset__sign">
                         <p>No esta registrado? <a href="/signup">registrarse</a></p>
-                    </div>
+                    </div> -->
 
                     <input type="submit" id="form__log" class="input__login fieldset__input" value="ingresar" />
                 </form>
             </div>
+            <!-- <br>
             <br>
             <br>
-            <br>
-            <br>
+            <br> -->
         </nav>
     </section>
-    <script>
-        //document.getElementById('form__login').addEventListener('submit', async (event) =>{
-        //let user = document.getElementById('input__usuario').value;
-        //let contra = document.getElementById('input__contrasenya').value;
-        //event.preventDefault();
-        //metodo de conexion en este caso por GET
-        //const response = await Insert(user);
-        //if (response === 200 || response === 201){
-        //alert("sadsadas");
-        //window.location.href = "/consultarRegistro";
-        //}
-        //else{
-        //window.location.reload();
-        //}
-        //})
-    </script>
+
 </body>
 
 </html>
