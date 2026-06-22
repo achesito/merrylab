@@ -10,6 +10,9 @@ from labClinico.views.api.parametroExamenViewset import ParametroExamenViewset
 from labClinico.views.api.examenViewset import examenViewset
 from labClinico.views.api.resultadoViewset import resultadoViewset
 from labClinico.views.api.pacienteViewset import pacienteViewset
+from labClinico.views.api.loginViewset import LoginAPIView
+from labClinico.views.api.loginViewset import LogoutAPIView
+
 
 router = DefaultRouter()
 router.register(r'valorReferencia',valorReferenciaViewset, basename='valorReferencia')
@@ -23,7 +26,9 @@ router.register(r'paciente', pacienteViewset, basename='paciente')
 
 
 urlpatterns = [
-    path('consultarRegistro/', renderConsultarRegistro),
+    path('login/', LoginAPIView.as_view(), name='login'),
+     path('logout/', LogoutAPIView.as_view(), name='logout'), 
+    path('consultarRegistro/1', renderConsultarRegistro),
     path('consultarRegistro/<int:entity>/', renderConsultar),
     path('tipoexamen/<int:entity>/', renderExamenTipo),
     path('examen/<int:entity>/', renderExamen),
@@ -32,7 +37,8 @@ urlpatterns = [
     path('tipoexamen/', renderTipoExamen),
     path('valorReferencia/', renderAgregarValor),
     path('api/',include(router.urls)),
-    path('examen/', renderAgregarExamen, name='agregarExamen'),
+    path('agregarExamen/', renderAgregarExamen, name='agregarExamen'),
     path('agregarPaciente/', renderAgregarPaciente),
-    path('agregarEstablecimiento/', renderEstablecimiento)
+    path('agregarEstablecimiento/', renderEstablecimiento),
+    path('', renderLogin)
 ]

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'labClinico.apps.LabclinicoConfig',
     'rest_framework',
+    'rest_framework.authtoken',
 ]
 
 MIDDLEWARE = [
@@ -52,8 +53,17 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated', 
+    ],
+}
 ROOT_URLCONF = 'configuracion.urls'
-
+LOGIN_USER_ALLOWED = 'adminLab'
+LOGIN_PASSWORD = 'admin123'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -80,9 +90,9 @@ WSGI_APPLICATION = 'configuracion.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'labclinico',
-        'USER' : 'or23005',
-        'PASSWORD' : 'freson22',
+        'NAME': 'db_laboratorio',
+        'USER' : 'postgres',
+        'PASSWORD' : 'contra',
         'HOST': 'localhost',
         'PORT' : '5432',
     }

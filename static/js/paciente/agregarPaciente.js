@@ -1,3 +1,6 @@
+function getAuthToken() {
+    return localStorage.getItem('token');
+}
 document.addEventListener("DOMContentLoaded", function () {
 	const form = document.getElementById("form__maintenance");
 	const messageContainer = document.getElementById("message-container");
@@ -30,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				headers: {
 					"Content-Type": "application/json",
 					"X-CSRFToken": getCookie("csrftoken"),
+    'Authorization': 'Token ' + getAuthToken()
 				},
 				body: JSON.stringify(formData),
 			});

@@ -32,3 +32,6 @@ def renderPaciente(request, entity):
 
 def renderEstablecimiento(request):
     return render(request, 'agregarEstablecimiento.html')
+
+def renderLogin(request):
+    return render(request,'login.html')

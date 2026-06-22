@@ -4,19 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{%static '/css/normalize.css'%}?v={{ version }}">
     <link rel="stylesheet" href="{%static '/css/agregarEstablecimiento.css'%}?v={{ version }}">
-    <link rel="stylesheet" href="{%static 'autotaller/header.css' %}">
+    <link rel="stylesheet" href="{%static '/css/normalize.css' %}?v={{ version }}">
+    <link rel="stylesheet" href="{%static '/css/header.css' %}">
+    <link rel="stylesheet" href="{%static '/css/agregarExamen.css' %}">
+    <script src="{% static 'js/auth-utils.js' %}"></script>
     <title>agregar establecimiento</title>
 </head>
 <body>
-    <header>
+      <header>
+        {% include "components/navbar.html" %}
+    </header>
+    <!-- <header>
     <div class="header-display">
             <div class="options">
                 <nav class="nav-options">
                         <ul class="ul-options">
-                            <li class="li-options" id="li-options0"><a href="/consultarRegistro">Home</a></li>
-                            <li class="li-options" id="li-options1"><a href="/examen">agregar examen</a></li>
+                            <li class="li-options" id="li-options0"><a href="/consultarRegistro/1">Home</a></li>
+                            <li class="li-options" id="li-options1"><a href="/agregarExamen">agregar examen</a></li>
                             <li class="li-options" id="li-options2"><a href="/tipoexamen">agregar tipo de examen</a></li>
                             <li class="li-options" id="li-options3"><a href="/agregarPaciente">create report</a>agregar paciente</li>
                             <script>
@@ -86,7 +91,7 @@
                     </script>
                 </div>
         </div>
-    </header>
+    </header> -->
     <section>
         <script>
             async function loadEstablishment(){

@@ -12,10 +12,14 @@
     <script src="{%static '/js/agregarExamen/agregarExamen.js'%}"></script>
     <script src="{%static '/js/agregarExamen/agregarResultados.js'%}"></script>
     <script src="{%static '/js/agregarExamen/cargarExamen.js'%}"></script>
+    <script src="{% static 'js/auth-utils.js' %}"></script>
     <title>agregarExamen</title>
 </head>
 <body>
-    <header>
+      <header>
+        {% include "components/navbar.html" %}
+    </header>
+    <!-- <header>
         <div class="header-display">
             <div class="options">
                 <nav class="nav-options">
@@ -99,7 +103,7 @@
                     </div>
                 </div>
         </div>
-    </header>
+    </header> -->
     </div>
     <h1 class="title1">
         Registro/edicion de examenes

@@ -14,10 +14,14 @@
     <script src="{%static '/js/agregarTipoExamen/agregarParametro.js'%}"></script>
     <script src="{%static '/js/agregarTipoExamen/agregarParametroExamen.js'%}"></script>
     <script src="{%static '/js/agregarTipoExamen/cargarTipoExamen.js'%}"></script>
+    <script src="{% static 'js/auth-utils.js' %}"></script>
     <title>agregar tipo de examen</title>
 </head>
 <body>
-    <header>
+      <header>
+        {% include "components/navbar.html" %}
+    </header>
+    <!-- <header>
         <div class="header-display">
             <div class="options">
                 <nav class="nav-options">
@@ -101,7 +105,7 @@
                     </div>
                 </div>
         </div>
-    </header>
+    </header> -->
     <div class="layer1" id="layer1">
         <meta name="csrf_token" content="{{ csrf_token }}">
         <div class="crearUnidad" id="crearUnidad">
