@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Resultados examen</title>
+
+    <style>
+        body {
+            font-family: Helvetica, sans-serif;
+            font-size: 10pt;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 16pt;
+            margin-bottom: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .header-table td {
+            padding: 10px;
+        }
+
+        .invoice-title {
+            font-size: 38pt;
+            font-weight: 400;
+        }
+
+        .small-text {
+            font-size: 9pt;
+            text-align: right;
+        }
+
+        .box {
+            margin-top: 20px;
+        }
+
+        .box th {
+            background-color: #e5dfff;
+            text-align: left;
+            padding: 6px;
+            font-weight: bold;
+        }
+
+        .box td {
+            padding: 6px;
+            border: 1px solid #e3d9ff;
+        }
+
+        .car-table td {
+            border-bottom: 1px solid #ac9fff;
+            padding: 6px;
+        }
+
+        .car-label {
+            font-weight: bold;
+            color: #9284ff;
+        }
+
+        .services th {
+            background-color: #e9e5f9;
+            border: 1px solid #f7f2ff;
+            padding: 6px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .services td {
+            border: 1px solid #000;
+            padding: 6px;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .totals td {
+            padding: 8px;
+            border-bottom: 1px solid #000;
+        }
+
+        .total {
+            font-size: 14pt;
+            font-weight: bold;
+        }
+
+        .signature {
+            margin-top: 40px;
+            border-top: 1px solid #000;
+            width: 400px;
+            padding-top: 5px;
+			border-left: 1px solid #000;
+			border-right: 1px solid #000;
+			border-bottom: 1px solid #000;
+        }
+
+		.signature td{
+			width: 100%;
+			padding-top: 10px;
+			background-color: rgb(255, 255, 255);
+		}
+
+		.title-data{
+			font-size: 14pt;
+			font-weight: bold;
+			padding-top: 5px;
+			padding-left: 10px;
+			border-bottom: 1px solid #000;
+		}
+
+		.row-signature{
+			font-weight: bold;
+			font-size: 10pt;
+			padding: 7px 0px 0px 10px;
+            border-bottom: 1px solid #d9d0ff;
+		}
+
+        .dataPlus{
+            border-bottom: 2px solid #9486ff;
+            padding-bottom: 10px;
+            position: relative;
+            bottom: 30px;
+        }
+
+        .header-table tr{
+            border-bottom: 2px solid #9b84ff;
+        }
+
+        .header-table{
+            margin-bottom: 25px;
+        }
+
+        .contentData{
+            border: 1px solid #ffffff;
+        }
+
+        .aditionalData{
+            padding: 2px;
+        }
+        .subTitle{
+            font-size: x-large;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<table class="header-table">
+    <tr>
+        <td class="invoice-title">Resultados</td>
+        <td class="small-text">
+            LABORATORIO: <span id="numInvoice">{{ establishment.nombre }}</span><br />
+            URBANIZACION: <span id="dateInvoice">{{ establishment.urbanizacion }}</span><br />
+            CIUDAD: <span>{{ establishment.ciudad }}</span><br />
+            REFERENCIA: <span>{{ establishment.referencia }}</span><br />
+            CORREO ELECTRONICO: <span>{{ establishment.correoElectronico }}</span>
+        </td>
+    </tr>
+</table>
+<!-- ISSUER / CUSTOMER -->
+<table width="100%" cellspacing="10">
+    <tr>
+        <td class="contentData" width="45%">
+            <table class="box">
+                <tr><th>Cliente:</th></tr>
+                <tr><td id="customer-name">Paciente: {{ paciente.nombre }} {{ paciente.apellido }} {{ paciente.apellidoMaterno }}</td></tr>
+                <tr><td>Sexo: <span id="document-number">{{ paciente.sexo }}</span></td></tr>
+                <tr><td>Edad: <span id="document-number">{{ paciente.edad }}</span></td></tr>
+                <tr><td>NO° paciente: <span id="customer-phone">{{ paciente.id }}</span></td></tr>
+                {%if paciente.dui != "" and paciente.correoElectronico != ""%}
+                <tr><td>Correo paciente: <span id="customer-mail">{{ paciente.correoElectronico }}</span></td></tr>
+                <tr><td>Dui: <span id="customer-mail">{{ paciente.dui }}</span></td></tr>
+                {% else %}
+                {%if paciente.dui == "" %}
+                <tr><td>Correo paciente: <span id="customer-mail">{{ paciente.correoElectronico }}</span></td></tr>
+                {% else %}
+                <tr><td>Dui paciente: <span id="customer-mail">{{ paciente.dui }}</span></td></tr>
+                {% endif %}
+                {% endif %}
+            </table>
+        </td>
+        <td width="10%"></td>
+        <td class="contentData" width="45%">
+            <table class="box">
+                <tr><th>Datos del examen</th></tr>
+                <tr><td id="establishment-name">NO° examen: {{ examen.idExamen }}</td></tr>
+                <tr><td id="tax-address">Fecha realizacion: {{ examen.fecha }}</td></tr>
+                <tr><td id="phone-establishment">Fecha impresion: <span>{{ examen.fechaEntrega }}</span></td></tr>
+                <tr><td id="establishment-mail">Servicio: <span>{{ examen.tipo }}</span></td></tr>
+                <tr><td id="numero-registro">Medico: <span>{{ examen.nombreResponsable }}</span></td></tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<!-- CAR DATA -->
+
+<!-- SERVICES -->
+<table class="services" style="margin-top:20px;">
+    <tr>
+        <th width="20%">Nombre parametro</th>
+        <th width="30%">Resultado</th>
+        <th width="30%">unidades</th>
+        <th width="20%">Valores de referencia</th>
+    </tr>
+    {%for element in elements%}
+    <tr>
+        <td class="right">{{ element.nombre }}</td>
+        <td class="right">{{ element.valor }}</td>
+        <td class="right">{{ element.unidad }}</td>
+        <td class="right">{{ element.referencia }}</td>
+    </tr>
+    {% endfor%}
+</table>
+
+<!-- TOTALS -->
+<table width="100%" style="margin-top:20px;">
+    <tr>
+        <td width="45%">
+            <table class="aditionalData">
+                 <tr><th class="title-data">Fecha Validacion: {{ examen.fecha }}</th></tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<span>Este documento no posee ningún respaldo fiscal ni tributario para efectos de control o contabilidad, constituye un informativo
+    utilizado con propositos de consulta para definir los detalles del servicio
+</span>
+</body>
+</html>

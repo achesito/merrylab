@@ -28,4 +28,28 @@ class resultadoViewset(viewsets.ModelViewSet):
         serializer = self.get_serializer(items, many=True)
         return Response(serializer.data)
     
+    @action(detail=False, methods=['post'], url_path='obtenerTodos')
+    def obtenerTodos(self, request):
+        elements = request.data
+        print(elements)
+        print("XD")
+        data = []
+        items = self.get_queryset().paramValores(elements)
+        for n in items:
+            i = self.get_queryset().filter(parametro=n.parametro).select_related('parametro').first()
+            print(i.parametro.unidad.nombre)
+            unidad = i.parametro.unidad.nombre
+            v = self.get_queryset().filter(parametro=n.parametro).select_related('parametro').first()
+            valor = str(v.parametro.valorReferencia.valorMinimo) + " - " + str(v.parametro.valorReferencia.valorMaximo) 
+            data.append({
+                'nombre' : i.parametro.nombreParametro,
+                'valor' : n.valor,
+                'unidad' : unidad,
+                'referencia' : valor
+            })
+        return Response({
+            'items' : data
+        })
+        
+    
     
