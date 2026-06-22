@@ -32,3 +32,50 @@ def renderPaciente(request, entity):
 
 def renderEstablecimiento(request):
     return render(request, 'agregarEstablecimiento.html')
+
+def pacienteFilter(request):
+    nombre = request.GET.get('nombre')
+    apellido = request.GET.get('apellido')
+    apellidoMaterno = request.GET.get('apellidoMaterno')
+    sexo = request.GET.get('sexo')
+    fechaNacimiento = request.GET.get('fechaNacimiento')
+    dui = request.GET.get('dui')
+    return render(request,'consultarRegistro.html' ,{
+        'nombre' : nombre,
+        'primer-apellido' : apellido,
+        'segundo-apellido' : apellidoMaterno,
+        'sexo' : sexo,
+        'fechaNacimiento' : fechaNacimiento,
+        'dui' : dui 
+    })
+    
+def tipoFilter(request):
+    nombre = request.GET.get('nombre')
+    patologia = request.GET.get('patologia')
+    costoMenor = request.GET.get('costoMenor')
+    costoMayor = request.GET.get('costoMayor')
+    return render(request, 'consultarRegistro.html', {
+        'nombre' : nombre,
+        'patologia' : patologia,
+        'costoMenor' : costoMenor,
+        'costoMayor' : costoMayor
+    })
+    
+def examenFilter(request):
+    nombre = request.GET.get('nombre')
+    apellido = request.GET.get('apellido')
+    apellidoMaterno = request.GET.get('apellidoMaterno')
+    tipoExamen = request.GET.get('tipoExamen')
+    fechaInicio = request.GET.get('inicioFecha')
+    fechaFin = request.GET.get('finFecha')
+    return render(request, 'consultarRegistro.html', {
+        'nombre' : nombre,
+        'apellido' : apellido,
+        'apellidoMaterno' : apellidoMaterno,
+        'tipoExamen' : tipoExamen,
+        'fechaInicio' : fechaInicio,
+        'fechaFin' : fechaFin
+    })
+
+def renderLaboratorio(request):
+    return render(request,'agregarEstablecimient.html')

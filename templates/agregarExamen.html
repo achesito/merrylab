@@ -12,6 +12,7 @@
     <script src="{%static '/js/agregarExamen/agregarExamen.js'%}"></script>
     <script src="{%static '/js/agregarExamen/agregarResultados.js'%}"></script>
     <script src="{%static '/js/agregarExamen/cargarExamen.js'%}"></script>
+    <script src="{%static '/js/agregarExamen/getResultados.js'%}"></script>
     <title>agregarExamen</title>
 </head>
 <body>
@@ -141,11 +142,17 @@
 
                 </fieldset>
                 <fieldset class="data-section last-section">
+                    <button type="button" class="saveButton" id="getPdf">obtener pdf</button>
+                </fieldset>
+                <fieldset class="data-section last-section">
                     <button type="button" class="saveButton" id="guardar">continuar</button>
                 </fieldset>
             </form>
         </div>
         <script>
+            document.getElementById('getPdf').addEventListener('click', ()=>{
+                newDocument();
+            });
             function clean(){
                 elements = document.getElementById('tipoExamenDatos').children;
                 total = elements.length;
@@ -183,6 +190,7 @@
                 let params = location.pathname.split('/');
                 if (params[2] != ""){
                     construirFormExamen(params[2]);
+                    document.getElementById('guardar').style.display = "none";
                 }
                 else{
                     let date =  new Date().toLocaleDateString("en-CA");
@@ -195,6 +203,7 @@
                         opt.textContent = element["nombre"];
                         document.getElementById('tipoExamen').appendChild(opt);
                     });
+                    document.getElementById('getPdf').style.display = "none";
                     setParams();
                 }
             });
