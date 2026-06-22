@@ -48,7 +48,11 @@ urlpatterns = [
     path('consultarRegistro/tipoFilter/', tipoFilter),
     path('consultarRegistro/examenFilter/', examenFilter),
     path('laboratorio/',renderEstablecimiento),
+<<<<<<< HEAD
     path('resultadosExamen/', examenPdfView.as_view()),
     path('', renderLogin)
 
+=======
+    path('resultadosExamen/', examenPdfView.as_view())
+>>>>>>> 94a7333d530c5130c3b895314c2cd952f3db8bbb
 ]

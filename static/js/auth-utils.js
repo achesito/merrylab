@@ -28,7 +28,7 @@ function getCookie(name) {
     return cookieValue;
 }
 
-// Interceptor global de fetch - AGREGA TOKEN A TODOS LOS REQUESTS
+// ============ INTERCEPTOR MEJORADO ============
 const originalFetch = window.fetch;
 window.fetch = function(...args) {
     const [resource, config = {}] = args;
@@ -48,16 +48,25 @@ window.fetch = function(...args) {
         config.headers['X-CSRFToken'] = getCookie('csrftoken');
     }
     
-    return originalFetch.apply(this, [resource, config]);
+    // Llamar fetch original y manejar respuestas de error
+    return originalFetch.apply(this, [resource, config]).then(response => {
+        if (response.status === 401 || response.status === 403) {
+            console.warn('Error de autenticación detectado (', response.status, ')');
+            clearAuth();
+            window.location.href = '/';
+            return response;
+        }
+        return response;
+    }).catch(error => {
+        console.error('Error en fetch:', error);
+        throw error;
+    });
 };
 
 // Función de logout
 async function logout() {
     const token = localStorage.getItem('token');
     const csrf = getCookie('csrftoken');
-    
-    console.log('Token:', token ? token.substring(0, 20) + '...' : 'VACIO');
-    console.log('CSRF:', csrf ? csrf.substring(0, 20) + '...' : 'VACIO');
     
     if (!token) {
         alert('No hay token guardado');
@@ -72,18 +81,15 @@ async function logout() {
             'X-CSRFToken': csrf
         };
         
-        console.log('Headers que se envían:', headers);
         
         const response = await fetch('/logout/', {
             method: 'POST',
             headers: headers
         });
         
-        console.log('Status:', response.status);
-        console.log('OK:', response.ok);
+        
         
         const data = await response.json();
-        console.log('Response:', data);
         
         if (response.ok) {
             clearAuth();
