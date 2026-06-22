@@ -1,6 +1,36 @@
-function getAuthToken() {
-    return localStorage.getItem('token');
+function getCSRFToken() {
+	// Primero intenta obtener del meta tag
+	let token = document
+		.querySelector('meta[name="csrf_token"]')
+		?.getAttribute("content");
+
+	// Si no existe, intenta obtener de la cookie
+	if (!token) {
+		token = getCookie("csrftoken");
+	}
+
+	return token;
 }
+
+function getAuthToken() {
+	return localStorage.getItem("token");
+}
+
+function getCookie(name) {
+	let cookieValue = null;
+	if (document.cookie && document.cookie !== "") {
+		const cookies = document.cookie.split(";");
+		for (let i = 0; i < cookies.length; i++) {
+			const cookie = cookies[i].trim();
+			if (cookie.substring(0, name.length + 1) === name + "=") {
+				cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+				break;
+			}
+		}
+	}
+	return cookieValue;
+}
+
 document.addEventListener("DOMContentLoaded", function () {
 	const form = document.getElementById("form__maintenance");
 	const messageContainer = document.getElementById("message-container");
@@ -9,49 +39,65 @@ document.addEventListener("DOMContentLoaded", function () {
 		let met = "";
 		let id = "";
 		e.preventDefault();
-		let params = location.pathname.split('/');
-		if (params[2] != ""){
-			met = 'PUT';
+		let params = location.pathname.split("/");
+
+		if (params[2] != "") {
+			met = "PUT";
 			id = params[2] + "/";
+		} else {
+			met = "POST";
 		}
-		else{
-			met = 'POST';
-		}
+
 		const formData = {
 			nombre: document.getElementById("nombre").value,
 			apellido: document.getElementById("apellido").value,
 			apellidoMaterno: document.getElementById("apellidoMaterno").value,
 			sexo: document.getElementById("sexo").value,
 			fechaNacimiento: document.getElementById("fechaNacimiento").value,
-			correoElectronico: document.getElementById("correoElectronico").value || null,
+			correoElectronico:
+				document.getElementById("correoElectronico").value || null,
 			dui: document.getElementById("dui").value || null,
 		};
 
 		try {
-			const response = await fetch("/api/paciente/" + id , {
+			const headers = {
+				"Content-Type": "application/json",
+				"X-CSRFToken": getCSRFToken(),
+				Authorization: "Token " + getAuthToken(),
+			};
+
+			const response = await fetch("/api/paciente/" + id, {
 				method: met,
-				headers: {
-					"Content-Type": "application/json",
-					"X-CSRFToken": getCookie("csrftoken"),
-    'Authorization': 'Token ' + getAuthToken()
-				},
+				headers: headers,
 				body: JSON.stringify(formData),
 			});
+
+			if (response.status === 401 || response.status === 403) {
+				showMessage("Sesión expirada. Inicia sesión nuevamente.", "error");
+				localStorage.removeItem("token");
+				localStorage.removeItem("username");
+				setTimeout(() => {
+					window.location.href = "/";
+				}, 2000);
+				return;
+			}
 
 			const data = await response.json();
 
 			if (response.ok) {
 				showMessage("Paciente agregado exitosamente", "success");
 				form.reset();
+
 				setTimeout(() => {
-					window.location.href = "/";
+					window.location.href = "/consultarRegistro/1";
 				}, 2000);
 			} else {
+				console.error("Error en respuesta:", data);
 				showMessage("Error: " + JSON.stringify(data), "error");
 			}
 		} catch (error) {
+			console.error("Error en la solicitud:", error);
 			showMessage("Error en la solicitud: " + error.message, "error");
-			console.error("Error:", error);
 		}
 	});
 
@@ -66,20 +112,5 @@ document.addEventListener("DOMContentLoaded", function () {
 				messageContainer.innerHTML = "";
 			}, 5000);
 		}
-	}
-
-	function getCookie(name) {
-		let cookieValue = null;
-		if (document.cookie && document.cookie !== "") {
-			const cookies = document.cookie.split(";");
-			for (let i = 0; i < cookies.length; i++) {
-				const cookie = cookies[i].trim();
-				if (cookie.substring(0, name.length + 1) === name + "=") {
-					cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-					break;
-				}
-			}
-		}
-		return cookieValue;
 	}
 });
