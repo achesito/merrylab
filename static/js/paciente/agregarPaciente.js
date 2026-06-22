@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				headers: {
 					"Content-Type": "application/json",
 					"X-CSRFToken": getCookie("csrftoken"),
-    'Authorization': 'Token ' + getAuthToken()
+					'Authorization': 'Token ' + getAuthToken()
 				},
 				body: JSON.stringify(formData),
 			});

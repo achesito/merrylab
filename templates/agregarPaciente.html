@@ -17,7 +17,16 @@
     <header>
         {% include "components/navbar.html" %}
     </header>
-    
+    <script>
+        /*idPaciente = models.AutoField(primary_key=True)
+    nombre = models.CharField(max_length=50, unique=False, null=False)
+    sexo = models.CharField(max_length=15, unique=False, null=False)
+    fechaNacimiento = models.DateField(unique=False, null=False)
+    correoElectronico = models.CharField(max_length=80, unique=False, null=True)
+    dui = models.CharField(max_length=20, unique=True, null=True)
+    apellido = models.CharField(max_length=50, unique=False, null=False)
+    apellidoMaterno = models.CharField(max_length=50, unique=False, null=False)*/
+    </script>
     <div class="container-wrapper">
         <meta name="csrf_token" content="{{ csrf_token }}">
         <div id="message-container"></div>
@@ -26,15 +35,15 @@
             <h2>Registro de Pacientes</h2>
             
             <fieldset class="fieldset__form">
-                <input class="input__form" id="nombre" placeholder="Nombre" required />
+                <input class="input__form" id="nombre" maxlength="50" placeholder="Nombre" required />
             </fieldset>
             
             <fieldset class="fieldset__form">
-                <input class="input__form" id="apellido" placeholder="Apellido Paterno" required />
+                <input class="input__form" id="apellido" maxlength="50" placeholder="Apellido Paterno" required />
             </fieldset>
             
             <fieldset class="fieldset__form">
-                <input class="input__form" id="apellidoMaterno" placeholder="Apellido Materno" required />
+                <input class="input__form" id="apellidoMaterno" maxlength="50" placeholder="Apellido Materno" required />
             </fieldset>
             
             <fieldset class="fieldset__form">
@@ -50,11 +59,11 @@
             </fieldset>
             
             <fieldset class="fieldset__form">
-                <input type="email" class="input__form" id="correoElectronico" placeholder="Correo Electrónico" required />
+                <input type="email" class="input__form" id="correoElectronico" maxlength="80" placeholder="Correo Electrónico" required />
             </fieldset>
             
             <fieldset class="fieldset__form">
-                <input class="input__form" id="dui" placeholder="DUI (formato: 12345678-9)" />
+                <input class="input__form" id="dui" maxlength="20" placeholder="DUI (formato: 12345678-9)" />
             </fieldset>
             
             <fieldset class="fieldset__form fieldset__cost">
@@ -63,6 +72,8 @@
         </form>
         <script>
             document.addEventListener('DOMContentLoaded', ()=>{
+                let date = new Date().toLocaleDateString("en-CA");
+                document.getElementById('fechaNacimiento').max = date;
                 let params = location.pathname.split('/');
                 if (params[2] != ""){
                     construirFormPaciente(params[2]);

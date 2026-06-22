@@ -16,7 +16,7 @@ async function getElements(url,start, order) {
         headers : {
             'Content-Type' : 'application/json',
             'X-CSRFToken' : getCSRFToken(),
-    'Authorization': 'Token ' + getAuthToken()
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();

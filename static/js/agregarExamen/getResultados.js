@@ -1,6 +1,9 @@
 function getCSRFToken(){
     return document.querySelector('meta[name="csrf_token"]').getAttribute('content');
 }
+function getAuthToken() {
+    return localStorage.getItem('token');
+}
 
 function getCookie(name) {
     let cookieValue = null;
@@ -24,7 +27,8 @@ async function getEst() {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-             'X-CSRFToken' : getCSRFToken()
+            'X-CSRFToken' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();

@@ -10,7 +10,7 @@ async function saveParamExamen(params) {
         headers : {
             'Content-Type' : 'application/json',
             'X-CSRF-Token' : getCSRFToken(),
-    'Authorization': 'Token ' + getAuthToken()
+            'Authorization': 'Token ' + getAuthToken()
         },
         body : JSON.stringify(params)
     });

@@ -6,13 +6,13 @@ function getAuthToken() {
 }
 
 async function loadExamen(id) {
+    alert(id);
     let resp = await fetch('/api/examen/' + id + '/', {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
             'X-CSRF-Token' : getCSRFToken(),
             'Authorization': 'Token ' + getAuthToken()
-            
         }
     });
     return resp.json();
@@ -23,18 +23,20 @@ async function loadTipo(idTipo) {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-            'X-CSRF-Token' : getCSRFToken()
+            'X-CSRF-Token' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();
 }
 
 async function loadResultados(id) {
-    let resp = await fetch('/api/resultado/?examen=' + id, {
+    let resp = await fetch('/api/resultado/todos/?examen=' + id, {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-            'X-CSRF-Token' : getCSRFToken()
+            'X-CSRF-Token' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();
@@ -45,7 +47,8 @@ async function findPaciente(params) {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-            'X-CSRF-Token' : getCSRFToken()
+            'X-CSRF-Token' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();

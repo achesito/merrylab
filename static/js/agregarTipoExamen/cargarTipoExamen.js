@@ -11,7 +11,7 @@ async function loadTipo(idTipo) {
         headers : {
             'Content-Type' : 'application/json',
             'X-CSRF-Token' : getCSRFToken(),
-    'Authorization': 'Token ' + getAuthToken()
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();
@@ -22,7 +22,8 @@ async function getParamExams(tipo) {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-            'X-CSRF-Token' : getCSRFToken()
+            'X-CSRF-Token' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();
@@ -33,7 +34,8 @@ async function getUnidad(id) {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-            'X-CSRF-Token' : getCSRFToken()
+            'X-CSRF-Token' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();
@@ -44,7 +46,8 @@ async function getValor(id) {
         method : 'GET',
         headers : {
             'Content-Type' : 'application/json',
-            'X-CSRF-Token' : getCSRFToken()
+            'X-CSRF-Token' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp.json();

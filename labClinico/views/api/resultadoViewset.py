@@ -31,8 +31,6 @@ class resultadoViewset(viewsets.ModelViewSet):
     @action(detail=False, methods=['post'], url_path='obtenerTodos')
     def obtenerTodos(self, request):
         elements = request.data
-        print(elements)
-        print("XD")
         data = []
         items = self.get_queryset().paramValores(elements)
         for n in items:
@@ -51,5 +49,11 @@ class resultadoViewset(viewsets.ModelViewSet):
             'items' : data
         })
         
+    @action(detail=False, methods=['get'], url_path='todos')
+    def resultados(self, request):
+        exam = request.GET.get('examen')
+        results = self.get_queryset().filter(examen=exam)
+        serializer = self.get_serializer(results, many=True)
+        return Response(serializer.data)
     
     

@@ -11,7 +11,7 @@ async function getParamExamenes(data) {
         headers : {
             'Content-Type' : 'application/json',
             'X-CSRF-Token' : getCSRFToken(),
-    'Authorization': 'Token ' + getAuthToken()
+            'Authorization': 'Token ' + getAuthToken()
         }
     });
     return resp .json();

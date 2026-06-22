@@ -90,9 +90,9 @@ WSGI_APPLICATION = 'configuracion.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'db_laboratorio',
-        'USER' : 'postgres',
-        'PASSWORD' : 'contra',
+        'NAME': 'labclinico',
+        'USER' : 'or23005',
+        'PASSWORD' : 'freson22',
         'HOST': 'localhost',
         'PORT' : '5432',
     }

@@ -1,7 +1,6 @@
 {%load static%}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,12 +9,9 @@
     <link rel="stylesheet" href="{%static '/css/filterBox.css'%}?v={{ version }}">
     <script src="{%static '/js/addButtons.js'%}"></script>
     <script src="{%static '/js/consultarRegistro/paginacion.js'%}"></script>
-<<<<<<< HEAD
     <script src="{%static '/js/consultarRegistro/actualizarFilterBox.js'%}"></script>
     <script src="{%static '/js/agregarExamen/getTipos.js'%}"></script>
-=======
     <script src="{% static 'js/auth-utils.js' %}"></script>
->>>>>>> dfbb0d70c4a559c5cc4fdd70d2dc30d722fabf4b
     <title>consultar pacientes/examenes/tipos de examenes</title>
 </head>
 
@@ -77,6 +73,24 @@
             <div class="box-line belowSection">
                 <button class="button-field" id="send-field">enviar</button>
             </div>
+        </div>
+        <div class="confirmDelete" id="confirmDelete">
+            <p class="titleDelete confirmSection">estas seguro de borrar este elemento?? esto tambien
+                borrara sus elementos relacionados</p>
+            <div class="confirmSection">
+                <button class="confirmation-button" id="lastDelete">Borrar</button>
+                <button class="confirmation-button" id="cancelDelete">cancelar</button>
+            </div>
+        </div>
+        <script>
+            document.getElementById('lastDelete').addEventListener('click', async () => {
+            });
+            document.getElementById('cancelDelete').addEventListener('click', () => {
+                document.getElementById('layer1').style.display = "none";
+                document.getElementById('filters-box').style.display = "block";
+                document.getElementById('confirmDelete').style.display = "none";
+            });
+        </script>
             <script>
                 let param = window.location.pathname.split("/")[2];
                 document.addEventListener('DOMContentLoaded', async (e) => {
@@ -88,7 +102,6 @@
                     let indx = 0;
                     row.id = 'main_section';
                     row.classList.add('main_section');
-<<<<<<< HEAD
                     if (params[2] === "1" || params[2] === "" || params[2] === "examenFilter"){
                         let url = params[2] === "examenFilter" ? "/api/examen/filters/" + window.location.search : "/api/examen/";
                         let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
@@ -102,7 +115,8 @@
                     else{
                         if(params[2] === "3" || params[2] === "pacienteFilter"){
                             let url = params[2] === "pacienteFilter" ? "/api/paciente/filters/" + window.location.search : "/api/paciente/";
-=======
+                        }
+                    }
                     if (params[2] === "1" || params[2] === "") {
                         let url = "/api/examen/";
                         let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
@@ -116,15 +130,12 @@
                     else {
                         if (params[2] === "3") {
                             let url = "/api/paciente/";
->>>>>>> dfbb0d70c4a559c5cc4fdd70d2dc30d722fabf4b
                             let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
                             resp = await getElements(url, indx, 1);
                         }
                     }
                     if (resp.total === 0) {
-                        let h1 = document.createElement('h1');
-                        h1.textContent = "no hay registros por el momento";
-                        document.getElementById('title__h1').append(h1);
+                        document.getElementById('title__registro').textContent = "no hay registros por el momento";
                     }
                     else {
                         let data = new URLSearchParams(window.location.search);
@@ -140,12 +151,11 @@
                             }
                             let div = document.createElement("div");
                             div.className = "card";
-<<<<<<< HEAD
                             let direccion1 = params[2] === "1" || params[2] === "" || params[2] === "examenFilter";
                             let direccion2 = params[2] === "2" || params[2] === "tipoFilter";
                             let direccion3 = params[2] === "3" || params[2] === "pacienteFilter";
-                            let dataid = direccion1 ? resp.items[i].id : direccion2 ? resp.items[i].idTipo : direccion3 ? resp.items[i].idPaciente : ""; 
-                            div.setAttribute('data-id', dataid);
+                            let pkEntity = direccion1 ? resp.items[i].id : direccion2 ? resp.items[i].idTipo : direccion3 ? resp.items[i].idPaciente : ""; 
+                            div.setAttribute('data-id', pkEntity);
                             let st0 = document.createElement("strong");
                             st0.textContent = direccion1 ?  "Estado: " + resp.items[i].estado : direccion2 ? "Titulo: " + resp.items[i].nombre : direccion3 ? "nombre: " + resp.items[i].nombre : "";
                             let st1 = document.createElement("strong");
@@ -156,20 +166,12 @@
                             let p2 = document.createElement("p");
                             let st3 = document.createElement("strong");
                             st3.textContent = direccion1 ?  "fecha: " + resp.items[i].fecha : direccion2 ? "Examen disponible": direccion3 ? "correo/dui: " + (resp.items[i].dui === "" ? resp.items[i].correoElectronico : resp.items[i].dui) : "";
-=======
-                            let dataid = params[2] === "1" || params[2] === "" ? resp.items[i].id : params[2] === "2" ? resp.items[i].idTipo : params[2] === "3" ? resp.items[i].idPaciente : "";
-                            div.setAttribute('data-id', dataid);
-                            let st0 = document.createElement("strong");
+                            pkEntity = params[2] === "1" || params[2] === "" ? resp.items[i].id : params[2] === "2" ? resp.items[i].idTipo : params[2] === "3" ? resp.items[i].idPaciente : "";
+                            div.setAttribute('data-id', pkEntity);
                             st0.textContent = params[2] === "1" || params[2] === "" ? "Estado: " + resp.items[i].estado : params[2] === "2" ? "Titulo: " + resp.items[i].nombre : params[2] === "3" ? "nombre: " + resp.items[i].nombre : "";
-                            let st1 = document.createElement("strong");
                             st1.textContent = params[2] === "1" || params[2] === "" ? "Paciente: " + resp.items[i].paciente : params[2] === "2" ? "Patologia: " + resp.items[i].patologia : params[2] === "3" ? "Apellido: " + resp.items[i].apellido : "";
-                            let p1 = document.createElement("p");
-                            let st2 = document.createElement("strong");
                             st2.textContent = params[2] === "1" || params[2] === "" ? "Tipo: " + resp.items[i].nombre : params[2] === "2" ? "Costo: " + resp.items[i].costo : params[2] === "3" ? "fecha nacimiento: " + resp.items[i].fechaNacimiento : "";
-                            let p2 = document.createElement("p");
-                            let st3 = document.createElement("strong");
                             st3.textContent = params[2] === "1" || params[2] === "" ? "fecha: " + resp.items[i].fecha : params[2] === "2" ? "Examen disponible" : params[2] === "3" ? "correo/dui: " + (resp.items[i].dui === "" ? resp.items[i].correoElectronico : resp.items[i].dui) : "";
->>>>>>> dfbb0d70c4a559c5cc4fdd70d2dc30d722fabf4b
                             let p3 = document.createElement("p");
                             p1.append(st1);
                             p2.append(st2);
@@ -177,7 +179,7 @@
                             let buton = document.createElement("button");
                             buton.textContent = "check";
                             buton.classList.add('card-button')
-                            buton.setAttribute('data-id', dataid);
+                            buton.setAttribute('data-id', pkEntity);
                             div.append(st0);
                             div.append(p1);
                             div.append(p2);
@@ -195,11 +197,12 @@
                 document.addEventListener('click', (e) => {
                     if (e.target.classList.contains('card-button')) {
                         let params = window.location.pathname.split('/');
-                        //modificar
-                        window.location.href = params[2] === "1" ? "/examen/" + e.target.dataset.id + "/" : params[2] === "2" ? "/tipoexamen/" + e.target.dataset.id + "/" : params[2] === "3" ? "/agregarPaciente/" + e.target.dataset.id + "/" : "";
+                        let direccion1 = params[2] === "1" || params[2] === "" || params[2] === "examenFilter";
+                        let direccion2 = params[2] === "2" || params[2] === "tipoFilter";
+                        let direccion3 = params[2] === "3" || params[2] === "pacienteFilter";
+                        window.location.href = direccion1 ? "/examen/" + e.target.dataset.id + "/" : direccion2 ? "/tipoexamen/" + e.target.dataset.id + "/" : direccion3 ? "/agregarPaciente/" + e.target.dataset.id + "/" : "";
                     }
                 });
-<<<<<<< HEAD
                 document.getElementById('send-field').addEventListener('click', ()=>{
                     let params = window.location.pathname.split('/');
                     let url = "";
@@ -261,52 +264,30 @@
                             window.location.href = `/consultarRegistro/examenFilter/?${url.toString()}`;
                         }
                     }
-=======
-                document.getElementById('send-field').addEventListener('click', () => {
-
->>>>>>> dfbb0d70c4a559c5cc4fdd70d2dc30d722fabf4b
-                });
-                document.addEventListener('click', (e) => {
-                    if (e.target.id === 'select-brand') {
-                        if (document.getElementById('options-container').style.display === 'none' || document.getElementById('options-container').style.display === '') {
-                            document.getElementById('options-container').style.display = "block";
+                    document.addEventListener('click', (e) => {
+                        if (e.target.id === 'select-brand') {
+                            if (document.getElementById('options-container').style.display === 'none' || document.getElementById('options-container').style.display === '') {
+                                document.getElementById('options-container').style.display = "block";
+                            }
+                            else {
+                                document.getElementById('options-container').style.display = "none";
+                            }
                         }
                         else {
-                            document.getElementById('options-container').style.display = "none";
+                            if (e.target.classList.contains('filter-option')) {
+                                document.getElementById('select-brand').setAttribute("data-id", String(e.target.textContent));
+                                document.getElementById('options-container').style.display = "none";
+
+                            }
                         }
-                    }
-                    else {
-                        if (e.target.classList.contains('filter-option')) {
-                            document.getElementById('select-brand').setAttribute("data-id", String(e.target.textContent));
-                            document.getElementById('options-container').style.display = "none";
-                        }
-                    }
+                    });
                 });
-            </script>
+                </script>
         </div>
-        <div class="confirmDelete" id="confirmDelete">
-            <p class="titleDelete confirmSection">estas seguro de borrar este elemento?? esto tambien
-                borrara sus elementos relacionados</p>
-            <div class="confirmSection">
-                <button class="confirmation-button" id="lastDelete">Borrar</button>
-                <button class="confirmation-button" id="cancelDelete">cancelar</button>
-            </div>
-        </div>
-        <script>
-            document.getElementById('lastDelete').addEventListener('click', async () => {
-            });
-            document.getElementById('cancelDelete').addEventListener('click', () => {
-                document.getElementById('layer1').style.display = "none";
-                document.getElementById('filters-box').style.display = "block";
-                document.getElementById('confirmDelete').style.display = "none";
-            });
-        </script>
-    </div>
     <header>
         <div class="header-display">
             <div class="options">
                 <nav class="nav-options">
-<<<<<<< HEAD
                         <ul class="ul-options">
                                 <li class="li-options" id="li-options0"><a href="#">home</a></li>
                                 <li class="li-options" id="li-options1"><a href="#">nuevo examen</a></li>
@@ -325,34 +306,12 @@
                                     if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD"){
                                         const div = document.createElement('div');
                                         const a = document.createElement('a');
-=======
-                    <ul class="ul-options">
-                        <li class="li-options" id="li-options0"><a href="#">home</a></li>
-                        <li class="li-options" id="li-options1"><a href="/agregarExamen">nuevo examen</a></li>
-                        <li class="li-options" id="li-options2"><a href="/agregarPaciente">nuevo paciente</a></li>
-                        <li class="li-options" id="li-options3"><a href="/tipoexamen">nuevo tipo de examen</a></li>
-                        <li class="li-options" id="li-options4"><a href="/agregarEstablecimiento">editar
-                                establecimiento</a></li>
-                        <li class="li-options">
-                            <button id="sign__out" class="close">sign out</button>
-                        </li>
-                        <script>
-                            function load() {
-                                const width = 840;
-                                if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD") {
-                                    const div = document.createElement('div');
-                                    const a = document.createElement('a');
-                                }
-                                else {
-                                    if (window.innerWidth > 840 && document.getElementById('li-container').lastChild.textContent === "RESPONSABILIDAD") {
-                                        document.getElementById('li-container').lastChild.remove();
->>>>>>> dfbb0d70c4a559c5cc4fdd70d2dc30d722fabf4b
                                     }
                                 }
-                            }
-                            window.addEventListener("resize", load);
-                            document.addEventListener('DOMContentLoaded', load);
+                                window.addEventListener("resize", load());
+                                document.addEventListener('DOMContentLoaded', load);
                         </script>
+                        </ul>
                         <script>
                             document.getElementById('li-more').addEventListener('click', (event) => {
                                 document.getElementById('click-counter').textContent = (parseInt(document.getElementById('click-counter').textContent) + 1).toString();
@@ -412,7 +371,6 @@
     </div>
     <section>
         <div class="buttonEntities">
-<<<<<<< HEAD
                     <div class="boton__container" id="btn__container">
                         <button class="registration__button" id="1__examen">examen</button>
                         <button class="registration__button tipo__examen" id="2__tipo">tipo de examen</button>
@@ -459,40 +417,6 @@
                         document.getElementById("select-tipo").appendChild(opt);
                     }
                 }
-=======
-            <div class="boton__container" id="btn__container">
-                <button class="registration__button" id="1__examen">examen</button>
-                <button class="registration__button tipo__examen" id="2__tipo">tipo de examen</button>
-                <button class="registration__button tipo__paciente" id="3__paciente">paciente</button>
-            </div>
-            <div class="edit-container" id="edit-container">
-                <p class="text-element" id="pagination-data"></p>
-            </div>
-            <script>
-                document.getElementsByClassName('registration__button')[0].addEventListener('click', function (event) {
-                    window.location.href = "/consultarRegistro/" + String(event.target.id)[0] + "/";
-                });
-                document.getElementsByClassName('registration__button')[1].addEventListener('click', function (event) {
-                    window.location.href = "/consultarRegistro/" + String(event.target.id)[0] + "/";
-                });
-                document.getElementById('filters').addEventListener('click', (e) => {
-                    document.getElementById('confirmDelete').style.display = "none";
-                    document.getElementById('filters-box').style.display = "block";
-                    document.getElementById('layer1').style.display = "flex";
-                    document.body.style.overflowX = "none";
-                });
-            </script>
-        </div>
-    </section>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            let element = window.location.pathname.split('/')[2];
-            if (String(element) === "vehicleFilter" || String(element) === "2") {
-                document.getElementById("bigTitle").textContent += "Vehicles";
-            }
-            else {
-                document.getElementById("bigTitle").textContent += "Maintenances";
->>>>>>> dfbb0d70c4a559c5cc4fdd70d2dc30d722fabf4b
             }
         });
     </script>
@@ -535,7 +459,7 @@
             </script>
         </div>
         <section id="title__h1">
-
+            <h1 id="title__registro">Registros Actuales</h1>
         </section>
         <section class="grid__data">
             <nav id="nav__grid" class="nav__grid">
@@ -543,6 +467,7 @@
             </nav>
             <div class="buttons__sec" id="buttons__sec">
                 <button class="arrows buttons__page" id="previous-arrow">
+                    <
                 </button>
             </div>
         </section>
@@ -579,5 +504,4 @@
         });
     </script>
 </body>
-
 </html>

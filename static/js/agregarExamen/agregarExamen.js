@@ -11,7 +11,7 @@ async function addExamen(test) {
         headers : {
             'Content-Type' : 'application/json',
             'X-CSRF-Token' : getCSRFToken(),
-    'Authorization': 'Token ' + getAuthToken()
+            'Authorization': 'Token ' + getAuthToken()
         },
         body : JSON.stringify(test)
     });
