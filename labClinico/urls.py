@@ -27,7 +27,8 @@ router.register(r'paciente', pacienteViewset, basename='paciente')
 
 urlpatterns = [
     path('login/', LoginAPIView.as_view(), name='login'),
-     path('logout/', LogoutAPIView.as_view(), name='logout'), 
+    # path('logout/', LogoutAPIView.as_view(), name='logout'),
+    path('logout/', LogoutAPIView.as_view(), name='logout'),
     path('consultarRegistro/1', renderConsultarRegistro),
     path('consultarRegistro/<int:entity>/', renderConsultar),
     path('tipoexamen/<int:entity>/', renderExamenTipo),

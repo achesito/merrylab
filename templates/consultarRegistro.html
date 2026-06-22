@@ -207,14 +207,12 @@
                         <li class="li-options" id="li-options1"><a href="/agregarExamen">nuevo examen</a></li>
                         <li class="li-options" id="li-options2"><a href="/agregarPaciente">nuevo paciente</a></li>
                         <li class="li-options" id="li-options3"><a href="/tipoexamen">nuevo tipo de examen</a></li>
-                        <li class="li-options" id="li-options4"><a href="/agregarEstablecimiento">editar establecimiento</a></li>
+                        <li class="li-options" id="li-options4"><a href="/agregarEstablecimiento">editar
+                                establecimiento</a></li>
                         <li class="li-options">
                             <button id="sign__out" class="close">sign out</button>
                         </li>
                         <script>
-                            document.getElementById('sign__out').addEventListener('click', async () => {
-                                //await logout(); 
-                            });
                             function load() {
                                 const width = 840;
                                 if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD") {
