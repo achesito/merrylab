@@ -1,6 +1,7 @@
 {%load static%}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,95 +19,11 @@
     <script src="{% static 'js/auth-utils.js' %}"></script>
     <title>Examen</title>
 </head>
+
 <body>
-      <header>
+    <header>
         {% include "components/navbar.html" %}
     </header>
-    <!-- <header>
-        <div class="header-display">
-            <div class="options">
-                <nav class="nav-options">
-                        <ul class="ul-options">
-                            <li class="li-options" id="li-options0"><a href="/consultarRegistro">Home</a></li>
-                            <li class="li-options" id="li-options2"><a href="/tipoexamen">agregar tipo de examen</a></li>
-                            <li class="li-options" id="li-options3"><a href="/agregarPaciente">agregar paciente</a></li>
-                            <li class="li-options" id="li-options4"><a href="/agregarEstablecimiento">editar establecimiento</a></li>
-                            <script>
-                                function removeMore(){
-                                    if (window.innerWidth > 1120){
-                                        document.getElementById('li-more').style.display = 'none';
-                                    }
-                                    else{
-                                        document.getElementById('li-more').style.display = 'block';
-                                    }
-                                }
-                                function load(){
-                                    const width = 840;
-                                    if (window.innerWidth <= 840 && document.getElementById('li-container').lastChild.textContent != "RESPONSABILIDAD"){
-                                        const div = document.createElement('div');
-                                        const a = document.createElement('a');
-                                    }
-                                    else{
-                                        if (window.innerWidth > 840 && document.getElementById('li-container').lastChild.textContent === "RESPONSABILIDAD"){
-                                            document.getElementById('li-container').lastChild.remove();
-                                        }
-                                }
-                            }
-                                window.addEventListener("resize", removeMore);
-                                window.addEventListener("resize", load);
-                                document.addEventListener('DOMContentLoaded',load);
-                            </script>
-                            <script>
-                                document.getElementById('li-more').addEventListener('click', (event)=>{
-                                    document.getElementById('click-counter').textContent = (parseInt(document.getElementById('click-counter').textContent) + 1).toString();
-                                    const doc = document.getElementById('li-container');
-                                    const click_count = parseInt(document.getElementById('click-counter').textContent);
-                                    doc.classList.toggle('active');
-                                });
-                            </script>
-                            <script>
-                                const element = document.getElementById('li-more');
-                                const li = window.getComputedStyle(document.getElementById('li-more'));
-                                const observer = new MutationObserver(()=>{
-                                    if(li.display === 'none'){
-                                        document.getElementById('li-container').style.display = 'none';
-                                    }
-                                    else{
-                                        document.getElementById('li-container').style.display = 'flex';
-                                    }
-                                });
-                                observer.observe(element, {attributes : true});
-                            </script>
-                        </ul>
-                </nav>
-                <button class="responsive-button" id="responsive-button"></button>
-                <script>
-                    document.getElementById('responsive-button').addEventListener('click', function(){
-                        const menu = document.getElementById('responsive-menu');
-                        menu.classList.toggle('acti');
-                        document.getElementById('responsive-button').style.left = '100%';
-                    });
-                </script>
-                <div class="responsive-menu" id="responsive-menu">
-                    <button class="button-close-menu" id="button-close-menu"><i class="fa-solid fa-xmark"></i></button>
-                    <script>
-                        document.getElementById('button-close-menu').addEventListener('click', function(){
-                        const menu = document.getElementById('responsive-menu');
-                        menu.classList.toggle('acti');
-                        document.getElementById('responsive-button').style.left = '90%';
-                    });
-                    </script>
-                    <div class="responsive-structure" id="responsive-structure">
-                            <ul class="ul-structure" id="ul-structure">
-                                <li class="li-options-responsive" id="li1"><a href="/"></a>hom</li>
-                                <li class="li-options-responsive" id="li2"><a href="#">add x</a></li>
-                                <li class="li-options-responsive" id="li3"><a href="#">create report</a></li>
-                                <li class="li-options-responsive" id="li4"><a href="#">agenda</a></li>
-                            </ul>
-                    </div>
-                </div>
-        </div>
-    </header> -->
     </div>
     <h1 class="title1">
         Examen
@@ -117,7 +34,8 @@
                 {%csrf_token%}
                 <meta name="csrf_token" content="{{ csrf_token }}">
                 <fieldset class="data-section main-data">
-                    <input class="input-registro" type="date" id="fechaEjecucion" placeholder="fecha de realizacion" required/>
+                    <input class="input-registro" type="date" id="fechaEjecucion" placeholder="fecha de realizacion"
+                        required />
                     <select class="input-registro" id="estado" aria-placeholder="ingresar estado">
                         <option value="validado">validado</option>
                         <option value="invalidado">invalidado</option>
@@ -126,22 +44,30 @@
                     </select>
                 </fieldset>
                 <fieldset class="data-section">
-                    <input type="text" class="input-registro main-input" id="nombreResponsable" placeholder="nombre responsable" required>
+                    <input type="text" class="input-registro main-input" id="nombreResponsable"
+                        placeholder="nombre responsable" required>
                 </fieldset>
                 <fieldset class="data-section main-data">
-                    <input class="input-registro input-nombres" type="text" id="nombre-paciente" placeholder="nombre paciente" required/>
-                    <input class="input-registro input-nombres" type="text" id="apellido-paterno" placeholder="apellido paterno" required/>
-                    <input class="input-registro input-nombres" type="text" id="apellido-materno" placeholder="apellido materno" required/>
+                    <input class="input-registro input-nombres" type="text" id="nombre-paciente"
+                        placeholder="nombre paciente" required />
+                    <input class="input-registro input-nombres" type="text" id="apellido-paterno"
+                        placeholder="apellido paterno" required />
+                    <input class="input-registro input-nombres" type="text" id="apellido-materno"
+                        placeholder="apellido materno" required />
                 </fieldset>
                 <fieldset class="data-section">
-                    <span id="span">ingrese los datos adicionales (correo o dui son opcionales pero al menos debe agregar uno)</span>
+                    <span id="span">ingrese los datos adicionales (correo o dui son opcionales pero al menos debe
+                        agregar uno)</span>
                     <div class="divMayor" id="paciente-data">
-                        <input type="date" class="input-registro" id="fecha-nacimiento" placeholder="fecha nacimiento" required/>
-                        <input type="text" class="input-registro" id="correoElectronico" placeholder="correo electronico (opcional)"/>
+                        <input type="date" class="input-registro" id="fecha-nacimiento" placeholder="fecha nacimiento"
+                            required />
+                        <input type="text" class="input-registro" id="correoElectronico"
+                            placeholder="correo electronico (opcional)" />
                     </div>
                 </fieldset>
                 <fieldset class="data-section">
-                    <input type="text" class="input-registro main-input" id="dui" placeholder="dui paciente (opcional)"/>
+                    <input type="text" class="input-registro main-input" id="dui"
+                        placeholder="dui paciente (opcional)" />
                     <span id="span">ingrese los valores recogidos para el examen realizado</span>
                 </fieldset>
                 <fieldset class="data-section" id="tipoExamenDatos">
@@ -156,13 +82,13 @@
             </form>
         </div>
         <script>
-            document.getElementById('getPdf').addEventListener('click', ()=>{
+            document.getElementById('getPdf').addEventListener('click', () => {
                 newDocument();
             });
-            function clean(){
+            function clean() {
                 elements = document.getElementById('tipoExamenDatos').children;
                 total = elements.length;
-                for (let i = 0; i < total; i++){
+                for (let i = 0; i < total; i++) {
                     document.getElementById('tipoExamenDatos').lastChild.remove();
                 }
             }
@@ -172,7 +98,7 @@
                 let divMayor = document.createElement('div');
                 divMayor.className = "divMayor";
                 divMayor.classList.add("divParams");
-                for(let i = 0; i < params.length; i++){
+                for (let i = 0; i < params.length; i++) {
                     n += 1;
                     let inpt = document.createElement('input');
                     inpt.type = "text";
@@ -182,9 +108,9 @@
                     inpt.required = true;
                     inpt.classList.add("input-registro");
                     inpt.classList.add("result");
-                    inpt.placeholder = "ingrese el valor de: " +  params[i]["nombreParametro"];
+                    inpt.placeholder = "ingrese el valor de: " + params[i]["nombreParametro"];
                     divMayor.append(inpt);
-                    if (n === 2 || i === (params.length - 1)){
+                    if (n === 2 || i === (params.length - 1)) {
                         document.getElementById('tipoExamenDatos').append(divMayor);
                         divMayor = document.createElement('div');
                         divMayor.className = "divMayor";
@@ -192,18 +118,21 @@
                     }
                 }
             }
-            document.addEventListener('DOMContentLoaded', async()=>{
+            document.addEventListener('DOMContentLoaded', async () => {
+                let hoy = new Date().toISOString().split('T')[0];  // ✅ AGREGADO: Definir hoy
                 let date = new Date().toLocaleDateString("en-CA");
-                document.getElementById('fecha-nacimiento').max = date;
                 let params = location.pathname.split('/');
+
                 document.getElementById('fecha-nacimiento').setAttribute('max', hoy);
-                if (params[2] != ""){
+                document.getElementById('fechaEjecucion').max = date;
+
+                if (params[2] != "") {
+                    // ✅ Cargar examen existente
                     construirFormExamen(params[2]);
                     document.getElementById('guardar').style.display = "none";
                 }
-                else{
-                    let date =  new Date().toLocaleDateString("en-CA");
-                    document.getElementById('fechaEjecucion').max = date;
+                else {
+                    // ✅ Crear nuevo examen
                     let resp = await getTiposExamenes();
                     resp.forEach(element => {
                         let opt = document.createElement('option');
@@ -216,13 +145,13 @@
                     setParams();
                 }
             });
-            document.getElementById('tipoExamen').addEventListener('change', async()=>{
+            document.getElementById('tipoExamen').addEventListener('change', async () => {
                 clean();
                 setParams();
             });
         </script>
         <script>
-            document.getElementById('guardar').addEventListener('click', async(e)=>{
+            document.getElementById('guardar').addEventListener('click', async (e) => {
                 let resultados = [];
                 let fecha = document.getElementById('fechaEjecucion').value;
                 let estado = document.getElementById('estado').value;
@@ -235,42 +164,43 @@
                 let correo = document.getElementById('correoElectronico').value;
                 let dui = document.getElementById('dui').value;
                 url = new URLSearchParams({
-                    'start' : '0',
-                    'order' : '0',
-                    'nombre' : nombrePaciente,
-                    'apellido' : apellidoPaterno,
-                    'apellidoMaterno' : apellidoMaterno,
-                    'fechaNacimiento' : fechaNacimiento,
-                    'correoElectronico' : correo,
-                    'dui' : dui
+                    'start': '0',
+                    'order': '0',
+                    'nombre': nombrePaciente,
+                    'apellido': apellidoPaterno,
+                    'apellidoMaterno': apellidoMaterno,
+                    'fechaNacimiento': fechaNacimiento,
+                    'correoElectronico': correo,
+                    'dui': dui
                 });
-                let pac =  await getPacient(url);
+                let pac = await getPacient(url);
                 alert(pac.items[0].idPaciente);
                 let examen = {
-                    'fecha' : fecha,
-                    'estado' : estado,
-                    'nombreResponsable' : responsable,
-                    'tipoExamen' : document.getElementById('tipoExamen').options[document.getElementById('tipoExamen').selectedIndex].dataset.id,
-                    'laboratorio' : "1",
-                    'paciente' : pac.items[0].idPaciente
+                    'fecha': fecha,
+                    'estado': estado,
+                    'nombreResponsable': responsable,
+                    'tipoExamen': document.getElementById('tipoExamen').options[document.getElementById('tipoExamen').selectedIndex].dataset.id,
+                    'laboratorio': "1",
+                    'paciente': pac.items[0].idPaciente
                 };
                 alert(examen);
                 let resp = await addExamen(examen);
                 alert(resp.idExamen);
-                document.querySelectorAll('.result').forEach(item =>{
+                document.querySelectorAll('.result').forEach(item => {
                     alert(item.id);
                     alert(resp.idExamen);
                     alert(item.value);
                     resultados.push({
-                        'valor' : item.value,
-                        'examen' : resp.idExamen,
-                        'parametro' : item.id
+                        'valor': item.value,
+                        'examen': resp.idExamen,
+                        'parametro': item.id
                     });
                 });
                 let response = await addResults(resultados);
                 window.location.reload();
             });
         </script>
-    </section>  
+    </section>
 </body>
+
 </html>
