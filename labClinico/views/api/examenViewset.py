@@ -1,20 +1,50 @@
-from rest_framework import  status, request
-from rest_framework import viewsets
+# labClinico/views/api/examenViewset.py
+import logging
+from rest_framework import viewsets, status
 from rest_framework.decorators import action
-import json
 from rest_framework.response import Response
-from ...models.examen import examenQuerySet, Examen
-from ...serializer import *
-from django.http import HttpResponse
-from django.template.loader import get_template
-from xhtml2pdf import pisa
+from ...models.examen import Examen
+from ...serializer import examenSerializer
+from ...utils.email_service import EmailService
+
+logger = logging.getLogger(__name__)
 
 class examenViewset(viewsets.ModelViewSet):
     serializer_class = examenSerializer
-    
+
     def get_queryset(self):
-        query : examenQuerySet = Examen.objects
-        return query.todos()
+        return Examen.objects.todos()
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+
+        try:
+            examen = serializer.instance          
+            paciente = examen.paciente
+            tipo_examen = examen.tipoExamen
+
+            if paciente.correoElectronico:
+                EmailService.enviar_confirmacion_examen(
+                    paciente=paciente,
+                    examen=examen,
+                    tipo_examen=tipo_examen
+                )
+            else:
+                logger.info(
+                    f'Examen {examen.idExamen} creado pero paciente sin correo'
+                )
+        except Exception as e:
+            logger.exception(f'Error enviando correo de confirmación: {e}')
+
+        headers = self.get_success_headers(serializer.data)
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED,
+            headers=headers
+        )
+
     
     def list(self, request, *args, **kwargs):
         start = request.GET.get('start')

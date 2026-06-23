@@ -127,7 +127,7 @@ async function construirFormExamen(id) {
 		await renderResults(id);
 	} catch (error) {
 		console.error("Error cargando examen:", error);
-		alert("Error al cargar el examen: " + error.message);
+		// alert("Error al cargar el examen: " + error.message);
 	}
 }
 

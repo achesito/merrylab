@@ -15,6 +15,6 @@ async function addResults(params) {
         },
         body : JSON.stringify(params)
     });
-    alert(resp.status);
+    // alert(resp.status);
     return resp.json();
 }

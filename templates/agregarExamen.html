@@ -119,7 +119,7 @@
                 }
             }
             document.addEventListener('DOMContentLoaded', async () => {
-                let hoy = new Date().toISOString().split('T')[0];  // ✅ AGREGADO: Definir hoy
+                let hoy = new Date().toISOString().split('T')[0];  
                 let date = new Date().toLocaleDateString("en-CA");
                 let params = location.pathname.split('/');
 
@@ -127,12 +127,10 @@
                 document.getElementById('fechaEjecucion').max = date;
 
                 if (params[2] != "") {
-                    // ✅ Cargar examen existente
                     construirFormExamen(params[2]);
                     document.getElementById('guardar').style.display = "none";
                 }
                 else {
-                    // ✅ Crear nuevo examen
                     let resp = await getTiposExamenes();
                     resp.forEach(element => {
                         let opt = document.createElement('option');
@@ -153,6 +151,7 @@
         <script>
             document.getElementById('guardar').addEventListener('click', async (e) => {
                 let resultados = [];
+                
                 let fecha = document.getElementById('fechaEjecucion').value;
                 let estado = document.getElementById('estado').value;
                 let tipoExamen = document.getElementById('tipoExamen').options[document.getElementById('tipoExamen').selectedIndex].dataset.id;
@@ -166,6 +165,7 @@
                 url = new URLSearchParams({
                     'start': '0',
                     'order': '0',
+                    
                     'nombre': nombrePaciente,
                     'apellido': apellidoPaterno,
                     'apellidoMaterno': apellidoMaterno,
@@ -174,7 +174,7 @@
                     'dui': dui
                 });
                 let pac = await getPacient(url);
-                alert(pac.items[0].idPaciente);
+                // alert(pac.items[0].idPaciente);
                 let examen = {
                     'fecha': fecha,
                     'estado': estado,
@@ -183,13 +183,13 @@
                     'laboratorio': "1",
                     'paciente': pac.items[0].idPaciente
                 };
-                alert(examen);
+                // alert(examen);
                 let resp = await addExamen(examen);
-                alert(resp.idExamen);
+                // alert(resp.idExamen);
                 document.querySelectorAll('.result').forEach(item => {
-                    alert(item.id);
-                    alert(resp.idExamen);
-                    alert(item.value);
+                    // alert(item.id);
+                    // alert(resp.idExamen);
+                    // alert(item.value);
                     resultados.push({
                         'valor': item.value,
                         'examen': resp.idExamen,
