@@ -79,7 +79,7 @@ class PacienteSerializer(serializers.ModelSerializer):
 class establishmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Laboratorio
-        fields = ['idPaciente', 'correoElectronico', 'urbanizacion', 'ciudad', 'referencia', 'nombre']
+        fields = ['idLaboratorio', 'correoElectronico', 'urbanizacion', 'ciudad', 'referencia', 'nombre']
         
         def create(self, validated_data):
             return Laboratorio.objects.create(**validated_data)

@@ -22,7 +22,7 @@ class examenViewset(viewsets.ModelViewSet):
         elements = []
         level = 0
         if (int(start) == 0):
-            level = (self.get_queryset().todos().count % int(order)) if self.get_queryset().todos().count() < int(order) else int(order)
+            level = (self.get_queryset().todos().count() % int(order)) if self.get_queryset().todos().count() < int(order) else int(order)
         else:
             result = self.get_queryset().todos().count() - (int(order) * int(start))
             level = int(order) + (int(order) * int(start)) if result > int(order) else self.get_queryset().todos().count()
