@@ -80,58 +80,70 @@ async function getPaciente(id) {
     });
     return resp.json();
 }
-
 async function newDocument(){
-    let total = 0;
-    let elements = [];
-    let path = window.location.pathname;
-    let param = path.split("/")[2];
-    let establish = await getEst();
-    let ex = await getExamen(param);
-    let pac = await getPaciente(ex.idExamen);
-    let hoy = new Date();
-    let nacimiento = new Date(document.getElementById('fecha-nacimiento').value);
-    let tday = (hoy.getFullYear() * 10000) + ((hoy.getMonth() + 1) * 100) + hoy.getDate();
-    let birth = (nacimiento.getFullYear() * 10000) + ((nacimiento.getMonth() + 1) * 100) + nacimiento.getDate();
-    let age = Math.floor((tday - birth) / 10000);
-    alert(age);
-    let paciente = {
-        'nombre' : document.getElementById('nombre-paciente').value,
-        'apellido' : document.getElementById("apellido-paterno").value,
-        'apellidoMaterno' : document.getElementById("apellido-materno").value,
-        'edad' : age,
-        'id' : pac.idPaciente,
-        'sexo' : pac.sexo,
-        'correoElectronico' : document.getElementById('correoElectronico').value,
-        'dui' : document.getElementById('dui').value
-    };
-    let examen = {
-        'idExamen' : param,
-        'fecha' : document.getElementById('fechaEjecucion').value,
-        'fechaEntrega' : ex.fechaEntrega,
-        'tipo' : document.getElementById('tipoExamen').value,
-        'nombreResponsable' : document.getElementById('nombreResponsable').value
-    }
-    let items = await getParamsIds();
-    data = {
-        'establishment' : establish,
-        'paciente' : paciente,
-        'examen' : examen,
-        'elements' : items
-    };
-    let resp = await fetch('/resultadosExamen/',{
-        method : 'POST',
-        headers : {
-            'Content-Type': 'application/json',
-            'X-CSRFToken' : getCookie("csrftoken")
-        },
-        body : JSON.stringify(data)
-    }).then(res => res.blob())
-    .then(blob => {
+    try {
+        let path = window.location.pathname;
+        let param = path.split("/")[2];
+        let establish = await getEst();
+        let ex = await getExamen(param);
+        let pac = await getPaciente(ex.paciente);
+        let hoy = new Date();
+        let nacimiento = new Date(document.getElementById('fecha-nacimiento').value);
+        let tday = (hoy.getFullYear() * 10000) + ((hoy.getMonth() + 1) * 100) + hoy.getDate();
+        let birth = (nacimiento.getFullYear() * 10000) + ((nacimiento.getMonth() + 1) * 100) + nacimiento.getDate();
+        let age = Math.floor((tday - birth) / 10000);
+        
+        let paciente = {
+            'nombre' : document.getElementById('nombre-paciente').value,
+            'apellido' : document.getElementById("apellido-paterno").value,
+            'apellidoMaterno' : document.getElementById("apellido-materno").value,
+            'edad' : age,
+            'id' : pac.idPaciente,
+            'sexo' : pac.sexo,
+            'correoElectronico' : document.getElementById('correoElectronico').value,
+            'dui' : document.getElementById('dui').value
+        };
+        let examen = {
+            'idExamen' : param,
+            'fecha' : document.getElementById('fechaEjecucion').value,
+            'fechaEntrega' : ex.fechaEntrega,
+            'tipo' : document.getElementById('tipoExamen').value,
+            'nombreResponsable' : document.getElementById('nombreResponsable').value
+        }
+        let items = await getParamsIds();
+        
+        data = {
+            'establishment' : establish,
+            'paciente' : paciente,
+            'examen' : examen,
+            'elements' : items
+        };
+        
+        let resp = await fetch('/resultadosExamen/',{
+            method : 'POST',
+            headers : {
+                'Content-Type': 'application/json',
+                'X-CSRFToken' : getCookie("csrftoken")
+            },
+            body : JSON.stringify(data)
+        });
+        
+        if (!resp.ok) {
+            const errorText = await resp.text();
+            console.error('Error del servidor:', errorText);
+            throw new Error(`Error ${resp.status}: ${errorText.substring(0, 500)}`);
+        }
+        
+        const blob = await resp.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
         a.download = "resultados.pdf";
         a.click();
-    });
+        window.URL.revokeObjectURL(url);
+        
+    } catch (error) {
+        console.error('Error completo:', error);
+        alert('Error: ' + error.message);
+    }
 }

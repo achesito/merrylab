@@ -194,7 +194,7 @@
             document.addEventListener('DOMContentLoaded', async()=>{
                 let hoy = new Date().toISOString().split('T')[0];
                 let params = location.pathname.split('/');
-                document.getElementById('fechaNacimiento').setAttribute('max', hoy);
+                document.getElementById('fecha-nacimiento').setAttribute('max', hoy);
                 if (params[2] != ""){
                     construirFormExamen(params[2]);
                     document.getElementById('guardar').style.display = "none";
