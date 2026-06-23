@@ -93,7 +93,7 @@
             async function loadEstablishment(){
                 /*fields = ['idPaciente', 'correoElectronico', 'urbanizacion', 'ciudad', 'referencia', 'nombre']*/
                 let response = await getEst();
-                document.getElementById('name').setAttribute('data-id', response.idPaciente);
+                document.getElementById('name').setAttribute('data-id', response.idLaboratorio);
                 document.getElementById('name').value = response.nombre;
                 document.getElementById('urbanizacion').value = response.urbanizacion;
                 document.getElementById('correo').value = response.correoElectronico;
@@ -104,8 +104,8 @@
         </script>
         <div class="bussines__section">
             <nav class="data__section">
-                <div class="div__data1">bussines data</div>
-                <div class="div__data2">update all fields and data from your establishment here</div>
+                <div class="div__data1">datos del laboratorio</div>
+                <div class="div__data2">actualize o agregue los datos del laboratorio desde aqui</div>
             </nav>
             <form method="post">
                 {%csrf_token%}
@@ -137,11 +137,18 @@
             let param = document.getElementById('name').dataset.id;
             if (param === "1"){
                 met = 'PUT';
+                let ident = param;
+                let Establishment = {
+                    'idLaboratorio' : ident,
+                    'correoElectronico' : document.getElementById('correo').value,
+                    'urbanizacion' : document.getElementById('urbanizacion').value,
+                    'ciudad' : document.getElementById('ciudad').value,
+                    'referencia' : document.getElementById('referencia').value,
+                    'nombre' : document.getElementById('name').value
+                };
             }
             /*fields = ['idPaciente', 'correoElectronico', 'urbanizacion', 'ciudad', 'referencia', 'nombre']*/
-            let ident = param;
-            const Establishment = {
-                'idPaciente' : ident,
+            let Establishment = {
                 'correoElectronico' : document.getElementById('correo').value,
                 'urbanizacion' : document.getElementById('urbanizacion').value,
                 'ciudad' : document.getElementById('ciudad').value,

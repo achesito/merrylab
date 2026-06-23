@@ -36,6 +36,7 @@ urlpatterns = [
     path('consultarRegistro/<int:entity>/', renderConsultar),
     path('tipoexamen/<int:entity>/', renderExamenTipo),
     path('examen/<int:entity>/', renderExamen),
+    path('examen/', renderExamen),
     path('agregarPaciente/<int:entity>/', renderPaciente),
     path('index/', renderRegistro, name='registroUsuarios'),
     path('tipoexamen/', renderTipoExamen),
@@ -48,11 +49,7 @@ urlpatterns = [
     path('consultarRegistro/tipoFilter/', tipoFilter),
     path('consultarRegistro/examenFilter/', examenFilter),
     path('laboratorio/',renderEstablecimiento),
-<<<<<<< HEAD
     path('resultadosExamen/', examenPdfView.as_view()),
-    path('', renderLogin)
-
-=======
+    path('', renderLogin),
     path('resultadosExamen/', examenPdfView.as_view())
->>>>>>> 94a7333d530c5130c3b895314c2cd952f3db8bbb
 ]

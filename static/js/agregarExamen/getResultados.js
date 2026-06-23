@@ -88,13 +88,14 @@ async function newDocument(){
     let param = path.split("/")[2];
     let establish = await getEst();
     let ex = await getExamen(param);
-    let pac = await getPaciente(ex.idExamen);
+    let pac = await getPaciente(ex.paciente);
     let hoy = new Date();
     let nacimiento = new Date(document.getElementById('fecha-nacimiento').value);
     let tday = (hoy.getFullYear() * 10000) + ((hoy.getMonth() + 1) * 100) + hoy.getDate();
     let birth = (nacimiento.getFullYear() * 10000) + ((nacimiento.getMonth() + 1) * 100) + nacimiento.getDate();
     let age = Math.floor((tday - birth) / 10000);
     alert(age);
+    alert(pac.sexo);
     let paciente = {
         'nombre' : document.getElementById('nombre-paciente').value,
         'apellido' : document.getElementById("apellido-paterno").value,

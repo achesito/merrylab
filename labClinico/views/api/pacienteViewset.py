@@ -58,48 +58,60 @@ class pacienteViewset(viewsets.ModelViewSet):
     def getByFilters(self, request):
         params = []
         level = 0
-        start = request.GET.get('start')
+        start = request.GET.get('start')        
         order = request.GET.get('order')
         nombre = request.GET.get('nombre')
         apellido = request.GET.get('apellido')
         apellidoMaterno = request.GET.get('apellidoMaterno')
         sexo = request.GET.get('sexo')
         fechaNacimiento = request.GET.get('fechaNacimiento')
+        correo = request.GET.get('correoElectronico')
         dui = request.GET.get('dui')
+        plus_query = ""
+        print(sexo == None)
+        if (sexo == "any" or sexo == None or sexo == ""):
+            plus_query = "WHERE"
+        else:
+            plus_query = "a"
         query = """
         SELECT *
-        FROM "labClinico_paciente" AS p
-        WHERE """
+        FROM "labClinico_paciente" AS p """ + plus_query
+        print(query)
         print("\n")
         if (sexo != "any" and sexo != None and sexo != ""):
             query += "p.sexo = %s"
-            params.append(sexo)
         if (nombre != "any" and nombre != None and nombre != ""):
-            query += " AND p.nombre = %s"
+            query += " p.nombre = %s"
             params.append(nombre)
         if (apellido != "any" and apellido != None and apellido != ""):
             query += " AND p.apellido = %s"
             params.append(apellido)
         if (apellidoMaterno != "any" and apellidoMaterno != None and apellidoMaterno != ""):
-            query += " AND p.apellidoMaterno = %s"
+            query += ' AND p."apellidoMaterno" = %s'
             params.append(apellidoMaterno)
         if (fechaNacimiento != "" and fechaNacimiento != None):
-            query +=" AND p.fechaNacimiento = %s"
+            query +=' AND p."fechaNacimiento" = %s'
             params.append(fechaNacimiento)
+        if(correo != "" and correo != None and correo != ""):
+            query += ' AND p."correoElectronico" = %s'
+            params.append(correo)
         if (dui != "any" and dui != None and dui != ""):
             query +=" AND p.dui = %s"
             params.append(dui)
         elements = self.get_queryset().todos().raw(query, params)
+        print(len(elements))
         if (int(start) == 0):
             level = (len(elements) % int(order)) if len(elements) < int(order) else int(order)
         else:
             result = len(elements) - (int(order) * int(start))
             level = int(order) + (int(order) * int(start)) if result > int(order) else len(elements)
+        if (int(order) == 0):
+            level = len(elements)
         data = elements[(int(order) * int(start)) : level]
-        print(query)
+        print()
         print("\n")
-        print(params)
         serializer = self.get_serializer(data, many=True)
+        print(serializer.data)
         return Response({
             'items' : serializer.data,
             'total' : len(self.get_queryset().todos().raw(query, params))

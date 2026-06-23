@@ -13,6 +13,7 @@
     <script src="{%static '/js/agregarExamen/agregarResultados.js'%}"></script>
     <script src="{%static '/js/agregarExamen/cargarExamen.js'%}"></script>
     <script src="{%static '/js/agregarExamen/getResultados.js'%}"></script>
+    <script src="{%static '/js/consultarRegistro/paginacion.js'%}"></script>
     <title>agregarExamen</title>
     <script src="{% static 'js/auth-utils.js' %}"></script>
     <title>Examen</title>
@@ -192,9 +193,9 @@
                 }
             }
             document.addEventListener('DOMContentLoaded', async()=>{
-                let hoy = new Date().toISOString().split('T')[0];
+                let date = new Date().toLocaleDateString("en-CA");
+                document.getElementById('fecha-nacimiento').max = date;
                 let params = location.pathname.split('/');
-                document.getElementById('fechaNacimiento').setAttribute('max', hoy);
                 if (params[2] != ""){
                     construirFormExamen(params[2]);
                     document.getElementById('guardar').style.display = "none";
@@ -232,18 +233,33 @@
                 let fechaNacimiento = document.getElementById('fecha-nacimiento').value;
                 let correo = document.getElementById('correoElectronico').value;
                 let dui = document.getElementById('dui').value;
+                url = new URLSearchParams({
+                    'start' : '0',
+                    'order' : '0',
+                    'nombre' : nombrePaciente,
+                    'apellido' : apellidoPaterno,
+                    'apellidoMaterno' : apellidoMaterno,
+                    'fechaNacimiento' : fechaNacimiento,
+                    'correoElectronico' : correo,
+                    'dui' : dui
+                });
+                let pac =  await getPacient(url);
+                alert(pac.items[0].idPaciente);
                 let examen = {
                     'fecha' : fecha,
                     'estado' : estado,
                     'nombreResponsable' : responsable,
                     'tipoExamen' : document.getElementById('tipoExamen').options[document.getElementById('tipoExamen').selectedIndex].dataset.id,
                     'laboratorio' : "1",
-                    'paciente' : "1"
+                    'paciente' : pac.items[0].idPaciente
                 };
-                
+                alert(examen);
                 let resp = await addExamen(examen);
+                alert(resp.idExamen);
                 document.querySelectorAll('.result').forEach(item =>{
-                    alert(resp.id);
+                    alert(item.id);
+                    alert(resp.idExamen);
+                    alert(item.value);
                     resultados.push({
                         'valor' : item.value,
                         'examen' : resp.idExamen,

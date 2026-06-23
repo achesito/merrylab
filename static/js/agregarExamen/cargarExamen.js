@@ -116,3 +116,15 @@ async function renderResults(id){
     }
 }
 
+async function getPacient(data) {
+    let resp = await fetch('/api/paciente/filters/?' + data.toString(),{
+        method : 'GET',
+        headers : {
+            'Content-Type' : 'application/json',
+            'X-CSRF-Token' : getCSRFToken(),
+            'Authorization': 'Token ' + getAuthToken()
+        }
+    });
+    return resp.json();
+}
+
