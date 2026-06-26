@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            border-bottom: 3px solid #28a745;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #28a745;
+            margin: 0;
+        }
+        .content {
+            color: #333;
+            line-height: 1.6;
+        }
+        .info-box {
+            background-color: #f0f8f4;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .info-box p {
+            margin: 8px 0;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Resultados de Examen Disponibles</h1>
+        </div>
+        
+        <div class="content">
+            <p>Estimado/a <strong>{{ nombre_paciente }}</strong>,</p>
+            
+            <p>Le informamos que los resultados de su examen ya están disponibles.</p>
+            
+            <div class="info-box">
+                <p><strong>Tipo de Examen:</strong> {{ tipo_examen }}</p>
+                <p><strong>Fecha del Examen:</strong> {{ fecha_examen }}</p>
+                <p><strong>Fecha de Entrega:</strong> {{ fecha_entrega }}</p>
+                <p><strong>Responsable:</strong> {{ responsable }}</p>
+            </div>
+            
+            <p>Adjunto encontrará el documento PDF con los resultados de su examen.</p>
+            
+            <p>Si tiene preguntas sobre los resultados, le recomendamos contactar directamente con nuestro equipo médico.</p>
+            
+            <p>Atentamente,<br><strong>Laboratorio Clínico</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>Este es un correo automático. Por favor no responda a este mensaje.</p>
+        </div>
+    </div>
+</body>
+</html>

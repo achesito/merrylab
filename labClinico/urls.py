@@ -50,5 +50,5 @@ urlpatterns = [
     path('laboratorio/',renderEstablecimiento),
     path('resultadosExamen/', examenPdfView.as_view()),
     path('', renderLogin),
-    path('resultadosExamen/', examenPdfView.as_view())
+    # path('resultadosExamen/', examenPdfView.as_view())
 ]

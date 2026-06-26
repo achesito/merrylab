@@ -35,10 +35,14 @@ class resultadoViewset(viewsets.ModelViewSet):
         items = self.get_queryset().paramValores(elements)
         for n in items:
             i = self.get_queryset().filter(parametro=n.parametro).select_related('parametro').first()
-            print(i.parametro.unidad.nombre)
-            unidad = i.parametro.unidad.nombre
+            unidad = i.parametro.unidad.nombre if i.parametro.unidad else "N/A"
             v = self.get_queryset().filter(parametro=n.parametro).select_related('parametro').first()
-            valor = str(v.parametro.valorReferencia.valorMinimo) + " - " + str(v.parametro.valorReferencia.valorMaximo) 
+            
+            if v.parametro.valorReferencia:
+                valor = str(v.parametro.valorReferencia.valorMinimo) + " - " + str(v.parametro.valorReferencia.valorMaximo)
+            else:
+                valor = "N/A"  # Sin valores de referencia
+            
             data.append({
                 'nombre' : i.parametro.nombreParametro,
                 'valor' : n.valor,
@@ -48,7 +52,6 @@ class resultadoViewset(viewsets.ModelViewSet):
         return Response({
             'items' : data
         })
-        
     @action(detail=False, methods=['get'], url_path='todos')
     def resultados(self, request):
         exam = request.GET.get('examen')

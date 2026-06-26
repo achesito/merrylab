@@ -28,7 +28,6 @@ function getCookie(name) {
     return cookieValue;
 }
 
-// ============ INTERCEPTOR MEJORADO ============
 const originalFetch = window.fetch;
 window.fetch = function(...args) {
     const [resource, config = {}] = args;
@@ -69,7 +68,7 @@ async function logout() {
     const csrf = getCookie('csrftoken');
     
     if (!token) {
-        alert('No hay token guardado');
+        // alert('No hay token guardado');
         window.location.href = '/';
         return;
     }
@@ -93,14 +92,14 @@ async function logout() {
         
         if (response.ok) {
             clearAuth();
-            alert('Sesión cerrada correctamente');
+            // alert('Sesión cerrada correctamente');
             window.location.href = '/';
         } else {
-            alert('Error: ' + (data.error || 'Error al cerrar sesión'));
+            // alert('Error: ' + (data.error || 'Error al cerrar sesión'));
         }
     } catch (error) {
         console.error('Error:', error);
-        alert('Error: ' + error.message);
+        // alert('Error: ' + error.message);
     }
 }
 

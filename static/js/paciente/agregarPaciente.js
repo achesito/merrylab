@@ -68,11 +68,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 			const response = await fetch("/api/paciente/" + id, {
 				method: met,
+<<<<<<< HEAD
 				headers: {
 					"Content-Type": "application/json",
 					"X-CSRFToken": getCookie("csrftoken"),
 					'Authorization': 'Token ' + getAuthToken()
 				},
+=======
+>>>>>>> ac7d3f1cca22a0471abdf619bf526d71387a3954
 				headers: headers,
 				body: JSON.stringify(formData),
 			});

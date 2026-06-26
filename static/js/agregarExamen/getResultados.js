@@ -80,7 +80,6 @@ async function getPaciente(id) {
     });
     return resp.json();
 }
-
 async function newDocument(){
     let total = 0;
     let elements = [];
@@ -94,8 +93,8 @@ async function newDocument(){
     let tday = (hoy.getFullYear() * 10000) + ((hoy.getMonth() + 1) * 100) + hoy.getDate();
     let birth = (nacimiento.getFullYear() * 10000) + ((nacimiento.getMonth() + 1) * 100) + nacimiento.getDate();
     let age = Math.floor((tday - birth) / 10000);
-    alert(age);
-    alert(pac.sexo);
+    // alert(age);
+    // alert(pac.sexo);
     let paciente = {
         'nombre' : document.getElementById('nombre-paciente').value,
         'apellido' : document.getElementById("apellido-paterno").value,
@@ -134,5 +133,7 @@ async function newDocument(){
         a.href = url;
         a.download = "resultados.pdf";
         a.click();
+        window.URL.revokeObjectURL(url);
+        
     });
 }

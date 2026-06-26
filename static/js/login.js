@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const password = document.getElementById('input__password').value;
         
         if (!username || !password) {
-            alert('Por favor completa todos los campos');
+            // alert('Por favor completa todos los campos');
             return;
         }
         
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .catch(error => {
             console.error('Error completo:', error);
-            alert('Error: ' + error.message);
+            // alert('Error: ' + error.message);
         });
     });
 });
