@@ -42,7 +42,7 @@
             </div>
             <div class="box-line" id="box-line1">
                 <div>
-                    <span id="span1">seleccionar costo examen</span>
+                    <span id="span1">seleccionar tipo de examen</span>
                     <select class="filter-field" id="select-tipo">
                         <option value="0-10" class="filter">entre 0 y 10 usd</option>
                         <option value="10-50" class="filter">entre 10 y 50 usd</option>
@@ -115,6 +115,8 @@
                     else{
                         if(params[2] === "3" || params[2] === "pacienteFilter"){
                             let url = params[2] === "pacienteFilter" ? "/api/paciente/filters/" + window.location.search : "/api/paciente/";
+                            let indx = data.get('start') === "" || data.get('start') === null ? 0 : data.get('start');
+                            resp = await getElements(url, indx, 1);
                         }
                     }
                     if (params[2] === "1" || params[2] === "") {
@@ -168,10 +170,10 @@
                             st3.textContent = direccion1 ?  "fecha: " + resp.items[i].fecha : direccion2 ? "Examen disponible": direccion3 ? "correo/dui: " + (resp.items[i].dui === "" ? resp.items[i].correoElectronico : resp.items[i].dui) : "";
                             pkEntity = params[2] === "1" || params[2] === "" ? resp.items[i].id : params[2] === "2" ? resp.items[i].idTipo : params[2] === "3" ? resp.items[i].idPaciente : "";
                             div.setAttribute('data-id', pkEntity);
-                            st0.textContent = params[2] === "1" || params[2] === "" ? "Estado: " + resp.items[i].estado : params[2] === "2" ? "Titulo: " + resp.items[i].nombre : params[2] === "3" ? "nombre: " + resp.items[i].nombre : "";
-                            st1.textContent = params[2] === "1" || params[2] === "" ? "Paciente: " + resp.items[i].paciente : params[2] === "2" ? "Patologia: " + resp.items[i].patologia : params[2] === "3" ? "Apellido: " + resp.items[i].apellido : "";
-                            st2.textContent = params[2] === "1" || params[2] === "" ? "Tipo: " + resp.items[i].nombre : params[2] === "2" ? "Costo: " + resp.items[i].costo : params[2] === "3" ? "fecha nacimiento: " + resp.items[i].fechaNacimiento : "";
-                            st3.textContent = params[2] === "1" || params[2] === "" ? "fecha: " + resp.items[i].fecha : params[2] === "2" ? "Examen disponible" : params[2] === "3" ? "correo/dui: " + (resp.items[i].dui === "" ? resp.items[i].correoElectronico : resp.items[i].dui) : "";
+                            st0.textContent = direccion1 ? "Estado: " + resp.items[i].estado : direccion2 ? "Titulo: " + resp.items[i].nombre : direccion3 ? "nombre: " + resp.items[i].nombre : "";
+                            st1.textContent = direccion1 ? "Paciente: " + resp.items[i].paciente : direccion2 ? "Patologia: " + resp.items[i].patologia : direccion3 ? "Apellido: " + resp.items[i].apellido : "";
+                            st2.textContent = direccion1 ? "Tipo: " + resp.items[i].nombre : direccion2 ? "Costo: " + resp.items[i].costo : direccion3 ? "fecha nacimiento: " + resp.items[i].fechaNacimiento : "";
+                            st3.textContent = direccion1 ? "fecha: " + resp.items[i].fecha : direccion2 ? "Examen disponible" : direccion3 ? "correo/dui: " + (resp.items[i].dui === "" ? resp.items[i].correoElectronico : resp.items[i].dui) : "";
                             let p3 = document.createElement("p");
                             p1.append(st1);
                             p2.append(st2);
@@ -234,6 +236,7 @@
                         url = new URLSearchParams({
                             'start' : start,
                             'order' : '1',
+                            'sexo' : sexo,
                             'nombre' : nombre,
                             'apellido' : apellido,
                             'apellidoMaterno' : apellidoMaterno,
@@ -244,7 +247,7 @@
                     }
                     else{
                         if(params[2] === "1" || params[2] === "examenFilter" || params[2] === ""){
-                            let tipo = document.getElementById('select-tipo').value;
+                            let tipo = document.getElementById('select-tipo').options[document.getElementById('select-tipo').selectedIndex].dataset.id;
                             let nombre = document.getElementById('name-paciente').value;
                             let apellido = document.getElementById('primer-apellido').value;
                             let apellidoMaterno = document.getElementById('segundo-apellido').value;
@@ -258,7 +261,7 @@
                                 'nombre' : nombre,
                                 'apellido' : apellido,
                                 'apellidoMaterno' : apellidoMaterno,
-                                'inicioFecha' : fechaNacimiento,
+                                'inicioFecha' : inicio,
                                 'finFecha' : fin
                             });
                             window.location.href = `/consultarRegistro/examenFilter/?${url.toString()}`;
@@ -399,12 +402,12 @@
     <script>
         document.addEventListener('DOMContentLoaded', async()=>{
             let element = window.location.pathname.split('/')[2];
-            if (String(element) === "3"){
+            if (String(element) === "3" || String(element) === "pacienteFilter"){
                 actualizarApaciente();
             }
             else{
                 let tipos = await getTiposExamenes();
-                if (String(element) === "2"){
+                if (String(element) === "2" || String(element) === "tipoFilter"){
                     actualizarAtipo();
                 }
                 else{

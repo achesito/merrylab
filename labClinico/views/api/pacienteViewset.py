@@ -72,19 +72,20 @@ class pacienteViewset(viewsets.ModelViewSet):
         if (sexo == "any" or sexo == None or sexo == ""):
             plus_query = "WHERE"
         else:
-            plus_query = "a"
+            plus_query = ""
         query = """
         SELECT *
         FROM "labClinico_paciente" AS p """ + plus_query
-        print(query)
         print("\n")
         if (sexo != "any" and sexo != None and sexo != ""):
-            query += "p.sexo = %s"
+            query += " WHERE p.sexo = %s"
+            params.append(sexo)
         if (nombre != "any" and nombre != None and nombre != ""):
-            query += " p.nombre = %s"
+            query += 'AND p.nombre = %s'
             params.append(nombre)
+        print(query)
         if (apellido != "any" and apellido != None and apellido != ""):
-            query += " AND p.apellido = %s"
+            query += ' AND p."apellido" = %s'
             params.append(apellido)
         if (apellidoMaterno != "any" and apellidoMaterno != None and apellidoMaterno != ""):
             query += ' AND p."apellidoMaterno" = %s'
@@ -99,7 +100,8 @@ class pacienteViewset(viewsets.ModelViewSet):
             query +=" AND p.dui = %s"
             params.append(dui)
         elements = self.get_queryset().todos().raw(query, params)
-        print(len(elements))
+        print(params)
+        print("\n")
         if (int(start) == 0):
             level = (len(elements) % int(order)) if len(elements) < int(order) else int(order)
         else:
@@ -108,7 +110,6 @@ class pacienteViewset(viewsets.ModelViewSet):
         if (int(order) == 0):
             level = len(elements)
         data = elements[(int(order) * int(start)) : level]
-        print()
         print("\n")
         serializer = self.get_serializer(data, many=True)
         print(serializer.data)

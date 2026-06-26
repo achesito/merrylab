@@ -77,12 +77,8 @@ class examenViewset(viewsets.ModelViewSet):
         INNER JOIN "labClinico_tipoexamen" tp ON
         tp."idTipo" = e."tipoExamen_id"
         WHERE """
-        print(apellido)
-        print(apellidoMaterno)
-        print(nombre)
-        print("\n")
         if (tipoExamen != "any" and tipoExamen != None and tipoExamen != ""):
-            query += "tp.nombre = %s"
+            query += 'tp."idTipo" = %s'
             params.append(tipoExamen)
         if (nombre != "any" and nombre != None and nombre != ""):
             print(nombre)
@@ -90,17 +86,17 @@ class examenViewset(viewsets.ModelViewSet):
             params.append(nombre)
         if (apellido != "any" and apellido != None and apellido != ""):
             print(nombre)
-            query += " AND p.apellido = %s"
+            query += ' AND p."apellido" = %s'
             params.append(apellido)
         if (apellidoMaterno != "any" and apellidoMaterno != None and apellidoMaterno != ""):
             print(nombre)
-            query += " AND p.apellidoMaterno = %s"
+            query += ' AND p."apellidoMaterno" = %s'
             params.append(apellidoMaterno)
         if (fechaInicio != "" and fechaInicio != None):
             params.append(fechaInicio)
         if (fechaFin != "" and fechaFin != None):
             params.append(fechaFin)
-        line = lambda x, y : "AND e.fecha >= %s" if x != None and str(y) == "" else " AND e.fecha <= %s" if x == "" and y != None else " AND e.fecha >= %s" + " AND e.fecha <= %s"  if x != None and y != None else ""
+        line = lambda x, y : "AND e.fecha >= %s" if x != "" and str(y) == "" else " AND e.fecha <= %s" if x == "" and y != "" else " AND e.fecha >= %s" + " AND e.fecha <= %s"  if x != "" and y != "" else ""
         if (len(line(fechaInicio, fechaFin)) > 0):
             print(line(fechaInicio, fechaFin))
             query += line(fechaInicio, fechaFin)
@@ -111,6 +107,8 @@ class examenViewset(viewsets.ModelViewSet):
             result = len(elements) - (int(order) * int(start))
             level = int(order) + (int(order) * int(start)) if result > int(order) else len(self.get_queryset().todos().raw(query, params))
         data = elements[(int(order) * int(start)) : level]
+        print(len(elements))
+        print("\n")
         for n in data:
             items.append({
                 'paciente' : n.nombre + " " + n.apellido,
